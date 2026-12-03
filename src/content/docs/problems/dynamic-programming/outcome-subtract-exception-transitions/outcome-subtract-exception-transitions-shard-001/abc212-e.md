@@ -1,7 +1,7 @@
 ---
 title: "ABC212-E — Safety Journey"
 draft: true
-authoringUnit: {"problemId":"abc212-e","docPath":"src/content/docs/problems/dynamic-programming/outcome-subtract-exception-transitions/outcome-subtract-exception-transitions-shard-001/abc212-e.md","learningOutcomeIds":["outcome-subtract-exception-transitions"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-state-design"],"excludedTopics":["固定線形遷移の巨大回累乗。"],"tagIds":["tag-dp-transition-acceleration"],"sourceRevisionIds":["source-abc212-e-problem-70d83985aae32c41e40c182e1f2c9800667a7e4b7106a19f9ea61b0cd85fc0a0","source-abc212-editorial-2357-e6909ba27957b7cf8a9986f14ea4ee3b5813f7d28b6303464500a50de64f973e"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"初期値は、移動前に都市1にいる唯一の旅を表します。$$t$$ 回目まで正しく数えているとします。到着先 $$v$$ を固定すると、全体和に含まれる各旅は現在地から $$v$$ への延長の候補を一つずつ与えます。その延長ができないのは、現在地が $$v$$ 自身であるか、$$v$$ への道が壊れている場合だけです。この二種類は重ならず、壊れた道も重複しないので、禁止分を一度ずつ除けば、許される旅だけが一度ずつ残ります。したがって $$K$$ 回後の都市1の値が答えです。","sourceRevisionIds":["source-abc212-e-problem-70d83985aae32c41e40c182e1f2c9800667a7e4b7106a19f9ea61b0cd85fc0a0","source-abc212-editorial-2357-e6909ba27957b7cf8a9986f14ea4ee3b5813f7d28b6303464500a50de64f973e"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-sample","learningOutcomeIds":["outcome-subtract-exception-transitions"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2.0 / C++23","input":"3 1 4\n2 3","procedure":["掲載コードを main.cpp に保存する。","g++ -std=c++23 -O2 main.cpp -o main","./main に入力を与える。"],"executionTarget":"src/content/docs/problems/dynamic-programming/outcome-subtract-exception-transitions/outcome-subtract-exception-transitions-shard-001/abc212-e.md","expectedResult":"4","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+authoringUnit: {"problemId":"abc212-e","docPath":"src/content/docs/problems/dynamic-programming/outcome-subtract-exception-transitions/outcome-subtract-exception-transitions-shard-001/abc212-e.md","learningOutcomeIds":["outcome-subtract-exception-transitions"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-state-design"],"excludedTopics":["固定線形遷移の巨大回累乗。"],"tagIds":["tag-dp-transition-acceleration"],"sourceRevisionIds":["source-abc212-e-problem-70d83985aae32c41e40c182e1f2c9800667a7e4b7106a19f9ea61b0cd85fc0a0","source-abc212-editorial-2357-e6909ba27957b7cf8a9986f14ea4ee3b5813f7d28b6303464500a50de64f973e"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":5,"claims":[{"key":"correctness","text":"初期状態は空の旅程を都市 1 に一つだけ数える。$$t$$ 日目までの各旅程を、翌日の各行き先に一度ずつ延ばすと仮定すると、毎回 $$S$$ 本になる。行き先と現在地が同じ場合と、両者を結ぶ道路が使用不可の場合は互いに重ならず、これらが不正な延長のすべてである。式はそれぞれを一度ずつ除くので $$D_{t+1}$$ が正しい。よって $$K$$ 日後の都市 1 の値が答えになる。","sourceRevisionIds":["source-abc212-e-problem-70d83985aae32c41e40c182e1f2c9800667a7e4b7106a19f9ea61b0cd85fc0a0","source-abc212-editorial-2357-e6909ba27957b7cf8a9986f14ea4ee3b5813f7d28b6303464500a50de64f973e"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-subtract-exception-transitions"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"3 1 4\n2 3","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式の入力例 1 を実行して出力例 1 と照合する。"],"executionTarget":"src/content/docs/problems/dynamic-programming/outcome-subtract-exception-transitions/outcome-subtract-exception-transitions-shard-001/abc212-e.md","expectedResult":"4","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -20,92 +20,107 @@ authoringUnit: {"problemId":"abc212-e","docPath":"src/content/docs/problems/dyna
 
 ## 考察
 
-都市1からちょうど $$K$$ 回移動し、都市1へ戻る旅を数えます。大半の都市へ移動できるので、通れる道を全部調べると遅くなります。そこで **いったんすべての出発元を足し、使えない分だけ引く** と考えます。
+通れる道路を全部たどると遷移が多すぎる。逆に、どの都市にも行けると仮定して、通れない分だけ引けば、入力に現れる道路だけで数えられる。
 
-$$dp_t[v]$$ を、都市1から $$t$$ 回移動して都市 $$v$$ に着く旅の数とします。次の一歩の可否は現在地だけで決まるので、それまでの経路は覚えなくて構いません。移動前は $$dp_0[1]=1$$、ほかは0です。
+都市 1 を出発し、通れる道路をちょうど $$K$$ 本使って都市 1 に戻る経路を数える。出発と到着が同じ都市になる一歩は許されない。異なる都市の組には原則として道路があり、使えない $$M$$ 組だけが入力される。答えは $$998244353$$ で割った余りを求める。
 
-到着先を $$v$$ に固定すると、本来は $$v$$ に来られる都市の値を足します。ただ、入力が列挙するのは**壊れた道だけ**です。たとえば前日の値が都市1から順に $$(2,3,5,7)$$、都市2へ行く壊れた道が都市4からの1本だけだとします。都市2へ来られるのは1と3なので答えは $$2+5=7$$。同じ値を、全体和17から「都市2に留まる分」3と「都市4から来る分」7を引いても求められます。
+### 一歩前の「どこにいたか」だけ残す
 
-$$B(v)$$ を壊れた道で $$v$$ と結ばれる都市の集合、$$S_t$$ を前日の全都市の値の合計とすると、遷移は次のとおりです。
+旅程を一つずつ作ると分岐が多いが、同じ日数で同じ都市に着いた旅程は、その先で選べる道路がすべて同じだ。そこで、$$t$$ 歩で都市 $$v$$ に着く旅程の本数を $$D_t(v)$$ としてまとめる。最初は都市 1 だけが 1、それ以外は 0。最後に欲しいのは $$D_K(1)$$ だ。
+
+### 道路をたどらず、通れない分を消す
+
+行き先 $$v$$ への遷移で「どの都市から来られるか」を列挙すると、ほぼ完全グラフなので 1 日に $$N^2$$ 組近く調べる。入力が短いのは、道路が少ないからではなく、**道路のない組が少ないから**だ。
+
+そこで行き先に関係なく、いったんすべての旅程を $$v$$ に延ばしたと考える。全都市の合計 $$S=\sum_u D_t(u)$$ はどの行き先にも共通だ。そこから「その場に留まる」分と「壊れた道路を通る」分だけ引けばよい。
 
 $$
-dp_{t+1}[v]=S_t-dp_t[v]-\sum_{u\in B(v)}dp_t[u]
+D_{t+1}(v)=S-D_t(v)-\sum_{\{u,v\}\text{ が通行不可}} D_t(u).
 $$
 
-まず全都市の次の値を $$S_t-dp_t[v]$$ にします。壊れた無向辺 $$(u,v)$$ を一度ずつ見て、次の $$v$$ から前日の $$u$$ の値を、次の $$u$$ から前日の $$v$$ の値を引けば、次の日の配列が完成します。これを $$K$$ 回繰り返し、都市1の値を出します。
+例えば、その日の本数が都市順に $$[2,3,5,7]$$、壊れた道路が 1–3 だけなら、翌日の都市 3 には $$17-5-2=10$$ 本来る。都市 2 と 4 の本数を足す場合と同じだが、道路が密になるほど引く側のほうが短くなる。
+
+### 壊れた道路を一度ずつ処理する
+
+まず全都市について $$S-D_t(v)$$ を別配列に入れる。その後、通行不可の組 $$(u,v)$$ ごとに、次の $$u$$ から現在の $$v$$ の分を、次の $$v$$ から現在の $$u$$ の分を引く。道路は双方向なので 1 組につき二つ引く。引く値は必ず**現在**の配列から読む。途中の結果を元の配列に上書きすると、同じ日に二度移動した数が混ざる。
 
 ## 典型の発動条件
 
-### 補集合を使う遷移高速化
+### ほとんど同じ遷移は、共通部分と例外に分ける
 
-ほとんどの候補が移動可能で、例外だけが少ないときは、許された遷移より禁止された遷移を持つ方が小さくなります。今回のように全候補の寄与が到着先に依存せず、和から不要分を引けると、全体和を共有できます。最小値のように寄与を単純な引き算で取り消せない演算へは、そのまま使えません。
-
-### ローリング DP
-
-各日の更新は直前の日の値しか読みません。前日用と翌日用を分け、すべての引き算を終えてから交換します。前日の配列を途中で書き換えると、同じ日の新旧の値が混ざります。
+各行き先で加算元の集合が少しずつ違うときは、全行き先で共有できる基準値を探す。本問の基準は前日の合計で、禁止条件はその補集合にある。「全体 − 一部」を使うには、取り除く各項の重みが分かり、例外の重複を避けられることが必要だ。逆に、通れる道路のほうが少ないグラフなら、全体を作らず隣接リストの辺だけをたどるほうが自然だ。
 
 ## 問題固有の要素
 
-自分自身に移動できないことは壊れた道の一覧には出ません。各都市の遷移から自分の値を別に一度引きます。一方、壊れた道は無向なので、その両方向を引きます。
+通れない道路は無向・重複なしで入力される一方、同じ都市にとどまる一歩は入力の道路リストとは別に禁止されている。このため自己分は都市ごと、道路の分は組ごとに引ける。
 
 ## 正当性
 
-初期値は、移動前に都市1にいる唯一の旅を表します。$$t$$ 回目まで正しく数えているとします。到着先 $$v$$ を固定すると、全体和に含まれる各旅は現在地から $$v$$ への延長の候補を一つずつ与えます。その延長ができないのは、現在地が $$v$$ 自身であるか、$$v$$ への道が壊れている場合だけです。この二種類は重ならず、壊れた道も重複しないので、禁止分を一度ずつ除けば、許される旅だけが一度ずつ残ります。したがって $$K$$ 回後の都市1の値が答えです。
+初期状態は空の旅程を都市 1 に一つだけ数える。$$t$$ 日目までの各旅程を、翌日の各行き先に一度ずつ延ばすと仮定すると、毎回 $$S$$ 本になる。行き先と現在地が同じ場合と、両者を結ぶ道路が使用不可の場合は互いに重ならず、これらが不正な延長のすべてである。式はそれぞれを一度ずつ除くので $$D_{t+1}$$ が正しい。よって $$K$$ 日後の都市 1 の値が答えになる。
 
 ## 実装上の注意
 
-前日の合計を取るときは64ビット整数で足します。剰余を持った値から引くと負になり得るので、引くたびに必要なら法を足して戻します。
-
-C++23の実装例です。コードを `main.cpp` に保存し、`g++ -std=c++23 -O2 main.cpp -o main` でコンパイルします。公式サンプル1を標準入力に与えると、公式の出力例1と一致します。
+各値は毎回 0 以上、法未満に保つ。二つの剰余の差が負なら法を一度足せばよい。次の配列は全要素を代入し直すので、交換後にゼロクリアする必要はない。
 
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
 
+constexpr int MOD = 998244353;
+
+int sub(int a, int b) {
+    int c = a - b;
+    return c < 0 ? c + MOD : c;
+}
+
 int main() {
-    constexpr int mod = 998244353;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
     int n, m, k;
     cin >> n >> m >> k;
-    vector<pair<int, int>> broken(m);
-    for (auto& [u, v] : broken) {
+    vector<pair<int, int>> closed(m);
+    for (auto& [u, v] : closed) {
         cin >> u >> v;
-        --u;
-        --v;
+        --u; --v;
     }
-    vector<int> dp(n), nxt(n);
-    dp[0] = 1;
-    auto sub = [](int x, int y) { return x >= y ? x - y : x - y + mod; };
+
+    vector<int> cur(n), nxt(n);
+    cur[0] = 1;
     while (k--) {
-        int sum = accumulate(dp.begin(), dp.end(), 0LL) % mod;
-        for (int v = 0; v < n; ++v) nxt[v] = sub(sum, dp[v]);
-        for (auto [u, v] : broken) {
-            nxt[u] = sub(nxt[u], dp[v]);
-            nxt[v] = sub(nxt[v], dp[u]);
+        int sum = 0;
+        for (int x : cur) {
+            sum += x;
+            if (sum >= MOD) sum -= MOD;
         }
-        dp.swap(nxt);
+        for (int v = 0; v < n; ++v) nxt[v] = sub(sum, cur[v]);
+        for (auto [u, v] : closed) {
+            nxt[u] = sub(nxt[u], cur[v]);
+            nxt[v] = sub(nxt[v], cur[u]);
+        }
+        cur.swap(nxt);
     }
-    cout << dp[0] << '\n';
+    cout << cur[0] << '\n';
 }
 ```
 
 ## 復習の核
 
-- 密な遷移が遅いときは「全部の寄与は共有できるか」「例外は何件か」を先に調べる。
-- 補集合に切り替えたら、入力に現れない禁止項と、無向辺の両方向を確認する。
+- 遷移の候補がほぼ全体なら、全体の寄与を共通化して、入力が明示している例外だけを処理できないか考える。
+- 補集合から引くときは、入力で与えられる禁止条件だけでなく、自分自身のように暗黙に除外される候補も確認する。
 
 ## 計算量と制約
 
 ### 時間
 
-1日につき全都市と壊れた道を1回ずつ見るので、全体で $$O(K(N+M))$$ です。
+各日で全都市を走査し、通行不可の各道路を一回処理するので $$O(K(N+M))$$。
 
 ### 空間
 
-都市ごとの配列2本と壊れた道の一覧で $$O(N+M)$$ です。
+二日分の配列と通行不可の道路を保持して $$O(N+M)$$。
 
 ### 制約との対応
 
-$$N,M,K\leq 5000$$。通れる辺を列挙する $$O(KN^2)$$ ではなく、1日当たりの処理を都市数と壊れた道の本数に抑えます。
+$$N,M,K$$ はいずれも最大 5000。毎日全都市対を調べると最大約 1250 億組だが、都市数と通行不可の道路数の和に比例する処理なら、日数を掛けても数千万回の規模に収まる。
 
 ## 出典
 

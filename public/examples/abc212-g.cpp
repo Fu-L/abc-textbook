@@ -1,27 +1,32 @@
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
+constexpr ll MOD = 998244353;
+
+ll local_sum(ll q, int e) {
+    ll power = 1, sum = 1;
+    for (int j = 0; j < e; ++j) {
+        ll next = power * (q % MOD) % MOD;
+        ll phi = (next - power + MOD) % MOD;
+        sum = (sum + next * phi) % MOD;
+        power = next;
+    }
+    return sum;
+}
 
 int main() {
-    constexpr ll mod = 998244353;
     ll p;
     cin >> p;
-    ll l = p - 1;
-    vector<ll> divs;
-    for (ll d = 1; d * d <= l; ++d) {
-        if (l % d != 0) continue;
-        divs.push_back(d);
-        if (d * d != l) divs.push_back(l / d);
+    ll n = p - 1, ans = 1;
+    for (ll q = 2; q * q <= n; ++q) {
+        if (n % q != 0) continue;
+        int e = 0;
+        do {
+            n /= q;
+            ++e;
+        } while (n % q == 0);
+        ans = ans * local_sum(q, e) % MOD;
     }
-    ranges::sort(divs, greater{});
-    vector<ll> exact(divs.size());
-    ll ans = 1;  // (0, 0)
-    for (size_t i = 0; i < divs.size(); ++i) {
-        ll g = divs[i];
-        exact[i] = l / g;
-        for (size_t j = 0; j < i; ++j)
-            if (divs[j] % g == 0) exact[i] -= exact[j];
-        ans = (ans + (exact[i] % mod) * (l / g % mod)) % mod;
-    }
-    cout << ans << '\n';
+    if (n > 1) ans = ans * local_sum(n, 1) % MOD;
+    cout << (ans + 1) % MOD << '\n';
 }
