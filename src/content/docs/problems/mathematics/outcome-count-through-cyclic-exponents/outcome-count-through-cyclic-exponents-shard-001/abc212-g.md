@@ -1,7 +1,7 @@
 ---
 title: "ABC212-G — Power Pair"
 draft: true
-authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/mathematics/outcome-count-through-cyclic-exponents/outcome-count-through-cyclic-exponents-shard-001/abc212-g.md","learningOutcomeIds":["outcome-count-through-cyclic-exponents"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-divisor-mobius-inversion","unit-gcd-structure","unit-multiplicative-order-periods","unit-prime-divisor"],"excludedTopics":["乗法的位数から最小周期だけを求める問題。"],"tagIds":["tag-cyclic-exponent-counting","tag-divisor-mobius-inversion","tag-gcd-structure","tag-prime-divisor-decomposition"],"sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":1,"claims":[{"key":"correctness","text":"非零剰余を原始根の指数aに写す。an≡bの可解条件はgcd(a,P−1)|bなので到達先数は(P−1)/g。gcdがgの指数数f(g)は、gの倍数である指数(P−1)/g個からgcdが真の倍数である分を除くことで得られる。よってΣf(g)(P−1)/gは全非零組を一度数え、最後の1が(0,0)を補う。","sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/mathematics/outcome-count-through-cyclic-exponents/outcome-count-through-cyclic-exponents-shard-001/abc212-g.md","learningOutcomeIds":["outcome-count-through-cyclic-exponents"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-divisor-mobius-inversion","unit-gcd-structure","unit-multiplicative-order-periods","unit-prime-divisor"],"excludedTopics":["乗法的位数から最小周期だけを求める問題。"],"tagIds":["tag-cyclic-exponent-counting","tag-divisor-mobius-inversion","tag-gcd-structure","tag-prime-divisor-decomposition"],"sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":2,"claims":[{"key":"correctness","text":"原始根による対応は非零剰余と指数 $$0,\\ldots,L-1$$ の全単射です。底の指数を $$a$$ とすると、$$r^{an}$$ が繰り返す周期は $$an\\equiv 0\\pmod L$$ を満たす最小の正の $$n$$ で、$$L/\\gcd(a,L)$$ です。その周期内では指数が重複しないため、到達先数も同じ値です。\n\n約数 $$g$$ の倍数である指数は、最大公約数が $$g$$ の倍数であるグループに過不足なく分かれます。大きい約数から処理して真の倍数の確定個数を引くと、最大公約数がちょうど $$g$$ の指数を正しく数えられます。この個数に $$L/g$$ を掛けて合計すれば非零の底の組を一度ずつ数え、$$x=0$$ の1組を足せばすべての組が揃います。","sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -23,68 +23,60 @@ authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/math
 
 ## 考察
 
-x=0 なら正の整数 n に対して x^n=0 なので、寄与する組は (x,y)=(0,0) の 1 組だけである。残る非零剰余を乗法群として扱えばよい。
+素数 $$P$$ を法として、ある正整数 $$n$$ に対し $$x^n\equiv y\pmod P$$ となる組を数えます。同じ $$y$$ に何度到達しても、組として数えるのは1回だけです。そこで、指数を列挙せず、**底ごとに何種類の値へ到達するか**を数えます。
 
-P が素数なので非零剰余は位数 m=P-1 の巡回群をなす。原始根 r を取り x=r^a,y=r^b と書くと、ある n で x^n=y となる条件は an≡b (mod m) へ移る。
+$$x=0$$ は $$(0,0)$$ の1組だけです。以下では $$x\neq 0$$ とし、$$L=P-1$$ と置きます。原始根 $$r$$ があれば、すべての非零剰余を $$r^a$$（$$0\leq a<L$$）で一意に表せます。実際に $$r$$ を求める必要はありません。$$x=r^a$$ に対して $$x^n=r^{an}$$ ですから、到達先を調べる問題は、**長さ $$L$$ の円周を幅 $$a$$ で何度も進む**問題になります。
 
-採用する候補: 原始根の指数へ写し、g=gcd(m,a) ごとに指数 a の個数と到達可能な b の個数を約数上で集約する。
+たとえば $$P=13$$ なら円周の長さは12です。幅8で進むと $$8,4,0,8,\ldots$$ と3点で一周し、幅6なら $$6,0,6,\ldots$$ と2点で一周します。0も正の回数で戻ってくるので、到達先の一つです。一般に、初めて0へ戻る正の回数は、$$an$$ が $$L$$ の倍数になる最小の $$n$$、すなわち $$L/\gcd(a,L)$$ です。
 
-寄与は g=gcd(m,a) だけで決まり、g は m の約数に限られる。m<10^12 の約数数は高々 6720 なので、約数列挙と約数間の差し引きで制約内に収まる。
+残る問題は、同じ $$g=\gcd(a,L)$$ を持つ指数をまとめて数えることです。$$g$$ は $$L$$ の約数しか取りません。「最大公約数がちょうど $$g$$」は数えにくくても、「指数が $$g$$ の倍数」は $$0\leq a<L$$ に $$L/g$$ 個あります。そこから、最大公約数が $$g$$ の真の倍数であるグループを引けば、ちょうど $$g$$ の個数が残ります。そこで、約数を大きい順に処理します。
 
-棄却する候補: a=1..m を全走査し、各 a について m/gcd(m,a) を答えへ加える。
-
-式自体は正しいが O(P) となり P≤10^12 に間に合わないため、同じ gcd を持つ a をまとめる必要がある。
-
-an≡b (mod m) が n について解を持つのは gcd(m,a) が b を割るときに限る。したがって固定した a から到達できる b は m/gcd(m,a) 個であり、a の gcd ごとに寄与をまとめられる。
-
-m の約数を降順に処理し、f(g)=m/g−Σ_{h:g|h,h>g}f(h) により gcd(m,a)=g となる a の個数を求める。最後に (0,0) の寄与を含む 1+Σ_g f(g)(m/g) を mod 998244353 で計算する。
+たとえば $$L=12,\ g=4$$ なら候補は指数 $$0,4,8$$ です。最大公約数が12の指数0を引くと、指数4と8だけが残ります。どちらも到達先は3個なので、このグループは合計6組を作ります。全グループの寄与と $$x=0$$ の1組を足して終了です。
 
 ## 典型の発動条件
 
 ### 原始根による指数化
 
-発動条件: 素数法の非零剰余に積と冪が現れるとき。
-
-乗法群を Z/(P-1)Z の加法的な指数へ写す。
+素数を法とする非零剰余で、累乗や積が作る集合を数えるなら、原始根で「値」から「指数」に移せないか考えます。指数の加算は $$P-1$$ を法とするため、見慣れた倍数・合同式・最大公約数の問題に変わります。原始根を道具として存在だけ使う場合、それを探索する必要はありません。
 
 ### 約数上の包除的集計
 
-発動条件: 値が gcd(P-1,a) のみに依存するとき。
-
-倍数側の個数を大きい約数から差し引き、gcd が各約数に等しい個数を得る。
+「最大公約数がちょうどこの値」が知りたいときは、まず「この値で割り切れる」という緩い条件を数えます。上の約数で確定済みの個数を引けば、個別に指数を調べずに正確なグループサイズが分かります。この引き算が成り立つのは、指数がそれぞれ一つの最大公約数グループに属するからです。
 
 ## 問題固有の要素
 
-x=0 を非零剰余の巡回群から先に分離すると、残りを原始根の指数だけで統一できる。
-
-別の問題へ持ち帰る視点: 演算が有限体の乗法に閉じる部分と例外値を分け、群構造へ写せる範囲を確認する。
+指数0は非零剰余の値1を表します。底が0のケースとは無関係です。指数0のグループを $$\gcd(0,L)=L$$ として通常どおり数え、底が0の1組は最後に加えます。
 
 ## 正当性
 
-非零剰余を原始根の指数aに写す。an≡bの可解条件はgcd(a,P−1)|bなので到達先数は(P−1)/g。gcdがgの指数数f(g)は、gの倍数である指数(P−1)/g個からgcdが真の倍数である分を除くことで得られる。よってΣf(g)(P−1)/gは全非零組を一度数え、最後の1が(0,0)を補う。
+原始根による対応は非零剰余と指数 $$0,\ldots,L-1$$ の全単射です。底の指数を $$a$$ とすると、$$r^{an}$$ が繰り返す周期は $$an\equiv 0\pmod L$$ を満たす最小の正の $$n$$ で、$$L/\gcd(a,L)$$ です。その周期内では指数が重複しないため、到達先数も同じ値です。
+
+約数 $$g$$ の倍数である指数は、最大公約数が $$g$$ の倍数であるグループに過不足なく分かれます。大きい約数から処理して真の倍数の確定個数を引くと、最大公約数がちょうど $$g$$ の指数を正しく数えられます。この個数に $$L/g$$ を掛けて合計すれば非零の底の組を一度ずつ数え、$$x=0$$ の1組を足せばすべての組が揃います。
 
 ## 実装上の注意
 
-- m の全約数を列挙して大きい順に処理し、f(g) からは g の真の倍数に対応する既計算値だけを差し引く。最後に巡回群外の (0,0) を 1 組加える。
-- m/g と f(g) はそれぞれ 10^12 規模になり得るため、両因子を mod 998244353 へ落としてから 64-bit 整数で掛ける。
+約数の列挙では平方根が整数のときに同じ約数を二度入れないようにします。グループの個数そのものは64ビットで保持できますが、$$L/g$$ との積は64ビットに収まらない場合があるので、掛ける前にそれぞれを法で割った余りにします。
+
+掲載用の [C++23実装例](/examples/abc212-g.cpp) を `main.cpp` として保存し、`g++ -std=c++23 -O2 main.cpp -o main` でコンパイルします。公式サンプル1の入力 `3` に対して `4` を出力します。
 
 ## 復習の核
 
-- 固定した a に対する冪写像の像の大きさを gcd から再導出し、P=2 を含む小さい素数で (0,0) の 1 組と約数上の差し引きを全列挙結果に照合する。
+- 同じ値への到達の重複を数えたくなければ、最初の一周に含まれる値の数を見る。
+- 周期が最大公約数だけで決まったら、その最大公約数の候補は法の約数に限られる。
 
 ## 計算量と制約
 
 ### 時間
 
-O(√P+D²)、D=τ(P−1)。約数間の倍数関係を全対比較する。
+$$L$$ の約数の個数を $$D$$ とします。試し割りと約数の整列に $$O(\sqrt L + D\log D)$$、約数間の倍数チェックに $$O(D^2)$$、合計 $$O(\sqrt L+D^2)$$ です。
 
 ### 空間
 
-O(D)。
+約数と各グループの個数を持つので $$O(D)$$ です。
 
 ### 制約との対応
 
-公式制約の確認範囲: Time limit: 2 sec; Memory limit: 1024 MiB; Constraints: 2 \leq P \leq 10^{12}; P is a prime number.
+$$P\leq 10^{12}$$ では指数全体を調べられませんが、試し割りは最大約100万回です。公式解説が示すこの範囲の約数個数の上限は6720であり、約数ペアのチェックは最大でも約2260万回です。
 
 ## 出典
 

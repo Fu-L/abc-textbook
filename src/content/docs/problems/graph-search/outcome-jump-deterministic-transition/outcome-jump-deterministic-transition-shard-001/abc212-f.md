@@ -1,7 +1,7 @@
 ---
 title: "ABC212-F — Greedy Takahashi"
 draft: true
-authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","learningOutcomeIds":["outcome-jump-deterministic-transition"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":[],"excludedTopics":["doubling・binary liftingの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-binary-lifting"],"sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":2,"claims":[{"key":"correctness","text":"各街で最初の出発便を選ぶ規則は一意なのでバス到着後の後継を固定写像にできる。時間は厳密進行するためcycleはなく、到着観測時刻未満の便をjumpで飛ばして最後の乗車/待機境界だけ見ると同じ旅程位置を得る。","sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","learningOutcomeIds":["outcome-jump-deterministic-transition"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":[],"excludedTopics":["doubling・binary liftingの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-binary-lifting"],"sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"最初の便と各便の後継は、問題の規則どおり、指定時刻以降に出る最早便として一意に定まります。したがって後継をたどる列は実際の旅程と一致します。出発時刻が厳密に増えるので、出発済みであることはその列の接頭辞を定めます。ダブリングの大きい段から、接頭辞をはみ出さないジャンプだけを採用すれば、使える最大の移動回数を上位ビットから確定できます。最後に残った便が到着前ならその便の両端を、到着後ならその到着都市を出力します。このとき次便は観測時刻までに出発していません。初便が出発前または存在しない場合は、出発都市にいます。","sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-sample","learningOutcomeIds":["outcome-jump-deterministic-transition"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2.0 / C++23","input":"3 2 3\n1 2 1 3\n2 3 3 5\n1 1 5\n2 2 3\n1 3 2","procedure":["掲載コードを main.cpp に保存する。","g++ -std=c++23 -O2 main.cpp -o main","./main に入力を与える。"],"executionTarget":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","expectedResult":"2 3\n2\n3","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -12,65 +12,106 @@ authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/grap
 
 ## 考察
 
-高橋君は街にいるたび、現在時刻以後にその街を出る最初のバスへ必ず乗る。各街の同一出発時刻は重複しないので、次に選ぶバスは一意に定まる。バス i の到着後に乗るバスは、到着街から時刻 T_i 以後に出る最初の一本であり、街ごとの出発時刻順リストから二分探索できる。旅程は時刻とともに前へ進み、バスを頂点とすると各頂点の後継が高々一つの関数グラフとして表せる。終了時刻 Z が出発前、乗車中、到着後のどこに入るかで、出力は一つの街または二つの街に分かれる。
+都市の時刻表を見て毎回いちばん早いバスに乗る人が、指定時刻にどこにいるかを答えます。1件ずつ乗り換えを再現すると、同じ区間をクエリごとにたどり直すことになります。**あるバスに乗った後の経路は、誰が何時に出発したかによらない**ことが高速化の出発点です。
 
-棄却する候補: 各クエリで開始時刻からバスを一台ずつ追跡し、時刻 Z に達するまでシミュレーションする。
+都市ごとに出発便を出発時刻の順で並べておけば、最初に乗れる便は二分探索で見つかります。同じ検索を、各バスが到着する都市・時刻にも行い、「このバスの次に乗る便」を一つ決めます。都市だけを状態にすると到着時刻が分かりませんが、バス番号なら到着地と到着時刻を両方特定できます。
 
-一つの旅程が多数のバスを経由し得るため、クエリ数とバス数の積に近い追跡が発生する。
+ここから、バスの出発を $$S+0.5$$、到着を $$T+0.5$$ と表します。たとえばバスの出発が順に3.5、8.5、13.5時だとしましょう。観測時刻が整数9なら、出発済みの最後のバスは8.5時の便です。この例で到着が9.5時なら、観測時刻9ではまだ乗車中です。一般に、最後に選んだ便の到着が $$T+0.5$$ なので、整数の観測時刻 $$Z$$ について $$Z\leq T$$ なら乗車中、それ以外は到着済みとはっきり分けられます。
 
-採用する候補: 各バスの一意な次バスを求め、その写像の 2 の冪回先をダブリング表として前計算する。
-
-各クエリでは開始バスを二分探索し、到着時刻が Z 未満の範囲だけを大きな跳躍から選んで進められる。
-
-街別にソートした出発時刻列で後継バスを構成し、後継写像へ二進法的なジャンプ表を重ねて、時刻上限付きの経路追跡クエリへ変換する。
+出発時刻は乗り換えるたびに増えるので、**観測時刻より前に出発した便は、バス列の先頭から連続する部分**です。各バスから $$2^j$$ 回乗り換えた先を前計算し、クエリでは大きな $$j$$ から、ジャンプ先が存在して出発済みなら進みます。最初の便さえ出発していなければ出発都市、そうでなければ最後に出発した便を見つけて乗車中か到着済みかを判定します。
 
 ## 典型の発動条件
 
 ### 関数グラフのダブリング
 
-発動条件: 各状態から次状態が一意で、同じ遷移を多数のクエリから長距離たどるとき。
-
-バスを状態、到着後の最初のバスを後継とし、2 の冪回先とその時刻情報を前計算する。
+次に移る状態が一意で、同じ遷移を何度もたどるなら、まず遷移を関数として固定します。長さ $$2^{j+1}$$ のジャンプは、長さ $$2^j$$ を2回つなげれば作れます。今回はさらに出発時刻の単調性があるので、先の状態が観測時刻に間に合えば途中もすべて間に合います。ジャンプ表から境界を直接探せるため、乗車回数の二分探索を別に重ねる必要はありません。
 
 ### 時刻表への二分探索
 
-発動条件: 要素が場所ごとに時刻順で並び、指定時刻以後の最初の要素を繰り返し探すとき。
-
-各街のバスを出発時刻で整列し、開始時刻または到着時刻以上となる最初の出発を lower_bound で得る。
+欲しいのは「指定値以上の最初の便」なので、出発時刻を昇順にして下限を探します。出発地と開始時刻だけでなく、到着地とその到着時刻からも同じ検索を使えます。
 
 ## 問題固有の要素
 
-半整数時刻に居場所を問う設定により、整数の出発・到着時刻との等号を曖昧にせず、乗車中か街にいるかを比較だけで判定できる。
-
-別の問題へ持ち帰る視点: 連続時間の問い合わせでも、イベント時刻との境界関係を整理すると離散的な後継遷移と終端判定へ落とせる。
+出発も到着も半整数、クエリ時刻は整数です。最初の便の探索は $$S\geq X$$、乗り換えは $$S_{\mathrm{next}}\geq T$$、観測時刻に出発済みかは $$S<Z$$ と、整数のまま書けます。たとえば到着時刻と次便の出発時刻が同じ半整数なら、乗り換えできます。
 
 ## 正当性
 
-各街で最初の出発便を選ぶ規則は一意なのでバス到着後の後継を固定写像にできる。時間は厳密進行するためcycleはなく、到着観測時刻未満の便をjumpで飛ばして最後の乗車/待機境界だけ見ると同じ旅程位置を得る。
+最初の便と各便の後継は、問題の規則どおり、指定時刻以降に出る最早便として一意に定まります。したがって後継をたどる列は実際の旅程と一致します。出発時刻が厳密に増えるので、出発済みであることはその列の接頭辞を定めます。ダブリングの大きい段から、接頭辞をはみ出さないジャンプだけを採用すれば、使える最大の移動回数を上位ビットから確定できます。最後に残った便が到着前ならその便の両端を、到着後ならその到着都市を出力します。このとき次便は観測時刻までに出発していません。初便が出発前または存在しない場合は、出発都市にいます。
 
 ## 実装上の注意
 
-- 後継が存在しないバスには共通の番兵を割り当て、ダブリング表の参照が配列外へ出ないようにする。
-- Z がバスの出発時刻以下なら出発街、出発より後かつ到着以下なら乗車中、それより後なら到着街という境界を統一する。
+後継なしは番兵で表し、探索中に番兵の時刻を読まないようにします。$$Z=S$$ ならまだ出発前、$$Z=T$$ なら未到着です。出発と到着で等号の側が異なるように見えるのは、比較しているイベントが違うためです。
+
+C++23の実装例です。コードを `main.cpp` に保存し、`g++ -std=c++23 -O2 main.cpp -o main` でコンパイルします。公式サンプル1を標準入力に与えると、公式の出力例1と一致します。
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Bus { int a, b, s, t; };
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, m, q;
+    cin >> n >> m >> q;
+    vector<Bus> bus(m);
+    vector<vector<pair<int, int>>> from(n + 1);
+    for (int i = 0; i < m; ++i) {
+        auto& [a, b, s, t] = bus[i];
+        cin >> a >> b >> s >> t;
+        from[a].emplace_back(s, i);
+    }
+    for (auto& list : from) ranges::sort(list);
+    auto first = [&] (int city, int time) {
+        const auto& list = from[city];
+        auto it = ranges::lower_bound(list, pair{time, 0});
+        return it == list.end() ? m : it->second;
+    };
+
+    int levels = bit_width(unsigned(m));
+    vector jump(levels, vector<int>(m + 1, m));
+    for (int i = 0; i < m; ++i) jump[0][i] = first(bus[i].b, bus[i].t);
+    for (int j = 1; j < levels; ++j)
+        for (int i = 0; i < m; ++i)
+            jump[j][i] = jump[j - 1][jump[j - 1][i]];
+
+    while (q--) {
+        int x, y, z;
+        cin >> x >> y >> z;
+        int i = first(y, x);
+        if (i == m || bus[i].s >= z) {
+            cout << y << '\n';
+            continue;
+        }
+        for (int j = levels - 1; j >= 0; --j) {
+            int nex = jump[j][i];
+            if (nex != m && bus[nex].s < z) i = nex;
+        }
+        if (z <= bus[i].t) cout << bus[i].a << ' ' << bus[i].b << '\n';
+        else cout << bus[i].b << '\n';
+    }
+}
+```
 
 ## 復習の核
 
-- 行動規則に「最も早いもの」があり同時刻の重複が排除されていたら、状態ごとの後継が一意になる点を先に抽出する。
-- ダブリングで終端を飛び越えるだけでなく、最後に残った一本の出発・到着時刻と質問時刻を比較して出力形式を決める。
+- 同じ経路を何度も追うなら、出発時刻や到着時刻まで含めて「次が一意になる最小の状態」を探す。
+- ある条件を満たす最遠の遷移先は、その条件が経路上で一度しか切り替わらないと分かれば、ダブリング表から直接探せる。
 
 ## 計算量と制約
 
 ### 時間
 
-街N、バスM、質問Q。出発sort O(M log M)、後継表O(M log M)、質問O(log M)、計 O(N+(M+Q)log M)。
+各都市の便の整列、全便の後継探索、ジャンプ表は合わせて $$O(N+M\log(M+1))$$。クエリ1件は $$O(\log(M+1))$$ なので、全体で $$O(N+(M+Q)\log(M+1))$$ です。
 
 ### 空間
 
-街別リストとjump O(N+M log M)。
+都市ごとの時刻表とジャンプ表で $$O(N+M\log(M+1))$$ です。クエリは読みながら答えます。
 
 ### 制約との対応
 
-公式制約の確認範囲: Time limit: 4 sec; Memory limit: 1024 MiB; Constraints: 2 \leq N \leq 10^5; 1 \leq M \leq 10^5; 1 \leq Q \leq 10^5; 1 \leq A_i,B_i \leq N\ (1 \leq i \leq M); A_i \neq B_i\ (1 \leq i \leq M); 1 \leq S_i \lt T_i \leq 10^9\ (1 \leq i \leq M); S_i \neq S_j\ (i \neq j); 1 \leq X_i \lt Z_i \leq 10^9\ (1 \leq i \leq Q); 1 \leq Y_i \leq N\ (1 \leq i \leq Q); All values in input are integers.
+$$N,M,Q\leq 10^5$$。全クエリの逐次シミュレーションの代わりに、乗り換えの列を対数個のジャンプでたどります。
 
 ## 出典
 
