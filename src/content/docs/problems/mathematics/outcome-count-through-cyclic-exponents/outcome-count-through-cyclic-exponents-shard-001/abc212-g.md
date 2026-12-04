@@ -1,7 +1,9 @@
 ---
 title: "ABC212-G — Power Pair"
 draft: true
-authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/mathematics/outcome-count-through-cyclic-exponents/outcome-count-through-cyclic-exponents-shard-001/abc212-g.md","learningOutcomeIds":["outcome-count-through-cyclic-exponents"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-divisor-mobius-inversion","unit-gcd-structure","unit-multiplicative-order-periods","unit-prime-divisor"],"excludedTopics":["乗法的位数から最小周期だけを求める問題。"],"tagIds":["tag-cyclic-exponent-counting","tag-divisor-mobius-inversion","tag-gcd-structure","tag-prime-divisor-decomposition"],"sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"非零剰余は原始根の指数と一対一に対応する。指数の歩幅 $$a$$ の周期は、$$L$$ が $$da$$ を割る最小の正の $$d$$、すなわち $$L/\\gcd(L,a)$$ である。周期が $$d$$ となる歩幅は、$$a=(L/d)b$$ かつ $$\\gcd(d,b)=1$$ を満たすものにちょうど対応するので $$\\varphi(d)$$ 個ある。周期内の到達先は全て相異なり、正の指数 $$1,\\ldots,d$$ だけで全て出現する。したがって非零の答えは約数ごとの重みの和になる。約数の素因数ごとの指数選択は独立で、互いに素な因子の間では重みも掛け合わせられるので、展開前の積を計算して同じ和を得る。あとは唯一のゼロの組を足す。","sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/mathematics/outcome-count-through-cyclic-exponents/outcome-count-through-cyclic-exponents-shard-001/abc212-g.md","learningOutcomeIds":["outcome-count-through-cyclic-exponents"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-divisor-mobius-inversion","unit-gcd-structure","unit-multiplicative-order-periods","unit-prime-divisor"],"excludedTopics":["乗法的位数から最小周期だけを求める問題。"],"tagIds":["tag-cyclic-exponent-counting","tag-divisor-mobius-inversion","tag-gcd-structure","tag-prime-divisor-decomposition"],"sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"非零剰余は原始根の指数と一対一に対応する。指数の歩幅 $$a$$ の周期は、$$L$$ が $$da$$ を割る最小の正の $$d$$、すなわち $$L/\\gcd(L,a)$$ である。周期が $$d$$ となる歩幅は、$$a=(L/d)b$$ かつ $$\\gcd(d,b)=1$$ を満たすものにちょうど対応するので $$\\varphi(d)$$ 個ある。周期内の到達先は全て相異なり、正の指数 $$1,\\ldots,d$$ だけで全て出現する。したがって非零の答えは約数ごとの重みの和になる。約数の素因数ごとの指数選択は独立で、互いに素な因子の間では重みも掛け合わせられるので、展開前の積を計算して同じ和を得る。あとは唯一のゼロの組を足す。","sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -21,11 +23,19 @@ authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/math
 
 - 乗法的位数から最小周期だけを求める問題。
 
-## 考察
+## 問題の要約
+
+<!-- explanation:summary -->
+
+素数 $$P$$ に対し、$$0\le x,y<P$$ の順序つきの組のうち、ある正整数 $$n$$ について $$x^n\equiv y\pmod{P}$$ となるものを数える。$$P\le10^{12}$$ なので全ての底を試すことはできない。 答えは $$998244353$$ で割った余り。
+
+<!-- /explanation:summary -->
+
+## 解法の考察
+
+<!-- explanation:reasoning -->
 
 すべての底を試す代わりに、べきが何回で一周するかで底を分類する。同じ周期の底はまとめて数えられ、最後は素因数ごとの小さな和の積になる。
-
-素数 $$P$$ に対して、正の整数乗で $$x$$ から $$y$$ に到達できる剰余の組 $$(x,y)$$ を数える。$$x$$ を固定して到達先の個数を数えると、その個数はべきが一周するまでの長さになる。すべての $$x$$ を試すには $$P\le 10^{12}$$ が大きすぎる。
 
 ### 何乗で着くかではなく、何種類に着くか
 
@@ -49,7 +59,53 @@ $$
 
 ここで $$\varphi(q_i^j)$$ は、$$q_i^j$$ 個の剰余から $$q_i$$ の倍数を外した個数。例えば $$L=6$$ なら、素数 2 の因子は $$1+2\cdot1=3$$、3 の因子は $$1+3\cdot2=7$$。非零の組が $$21$$、ゼロの組も入れて $$22$$ になる。
 
-## 典型の発動条件
+<!-- /explanation:reasoning -->
+
+<!-- explanation:problemSpecificElements -->
+
+底が 0 の場合は正の指数しか選べないので到達先は 0 だけ。底が非零の場合は到達先も非零になる。したがって、非零の巡回構造を壊さず最後に 1 を足せる。
+
+<!-- /explanation:problemSpecificElements -->
+
+<!-- explanation:correctness -->
+
+非零剰余は原始根の指数と一対一に対応する。指数の歩幅 $$a$$ の周期は、$$L$$ が $$da$$ を割る最小の正の $$d$$、すなわち $$L/\gcd(L,a)$$ である。周期が $$d$$ となる歩幅は、$$a=(L/d)b$$ かつ $$\gcd(d,b)=1$$ を満たすものにちょうど対応するので $$\varphi(d)$$ 個ある。周期内の到達先は全て相異なり、正の指数 $$1,\ldots,d$$ だけで全て出現する。したがって非零の答えは約数ごとの重みの和になる。約数の素因数ごとの指数選択は独立で、互いに素な因子の間では重みも掛け合わせられるので、展開前の積を計算して同じ和を得る。あとは唯一のゼロの組を足す。
+
+<!-- /explanation:correctness -->
+
+<!-- explanation:time -->
+
+$$P-1$$ の試し割りに $$O(\sqrt{P})$$。各素因数の指数にわたる和の計算に $$O(\log P)$$、全体は $$O(\sqrt P)$$。
+
+<!-- /explanation:time -->
+
+<!-- explanation:space -->
+
+素因数を見つけた時点で局所和を掛けるため、追加領域は $$O(1)$$。
+
+<!-- /explanation:space -->
+
+<!-- explanation:constraintConsistency -->
+
+$$P\le10^{12}$$ でも試し割りの範囲は最大 $$10^6$$。原始根の探索や約数の全列挙は行わない。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
+
+$$q^j$$ と $$q^j-q^{j-1}$$ は剰余だけ更新する。両者をそのまま掛けると 64 ビットを超えうるが、法を取った値の積なら符号付き 64 ビットに収まる。$$P=2$$ では素因数がないので、空積 1 とゼロの組で答えは 2。
+
+[C++23 の実装例を開く][cpp-example]
+
+[cpp-example]: /examples/abc212-g.cpp
+
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
 
 ### 原始根で指数の加法に移す
 
@@ -59,40 +115,14 @@ $$
 
 重みが互いに素な二因子に分解できるなら、約数の素因数指数を一つずつ独立に足せる。トーシェントの乗法性は、互いに素な二つの法について、元の剰余と二つの剰余の組が中国剰余定理で一対一に対応することから分かる。両方の法と互いに素という条件も独立なので、個数も積になる。逆に、約数の桁数のように素因数をまたいで決まる重みには、この分解をそのまま使えない。
 
-## 問題固有の要素
+<!-- /explanation:technique -->
 
-底が 0 の場合は正の指数しか選べないので到達先は 0 だけ。底が非零の場合は到達先も非零になる。したがって、非零の巡回構造を壊さず最後に 1 を足せる。
-
-## 正当性
-
-非零剰余は原始根の指数と一対一に対応する。指数の歩幅 $$a$$ の周期は、$$L$$ が $$da$$ を割る最小の正の $$d$$、すなわち $$L/\gcd(L,a)$$ である。周期が $$d$$ となる歩幅は、$$a=(L/d)b$$ かつ $$\gcd(d,b)=1$$ を満たすものにちょうど対応するので $$\varphi(d)$$ 個ある。周期内の到達先は全て相異なり、正の指数 $$1,\ldots,d$$ だけで全て出現する。したがって非零の答えは約数ごとの重みの和になる。約数の素因数ごとの指数選択は独立で、互いに素な因子の間では重みも掛け合わせられるので、展開前の積を計算して同じ和を得る。あとは唯一のゼロの組を足す。
-
-## 実装上の注意
-
-$$q^j$$ と $$q^j-q^{j-1}$$ は剰余だけ更新する。両者をそのまま掛けると 64 ビットを超えうるが、法を取った値の積なら符号付き 64 ビットに収まる。$$P=2$$ では素因数がないので、空積 1 とゼロの組で答えは 2。
-
-[C++23 の実装例を開く][cpp-example]
-
-[cpp-example]: /examples/abc212-g.cpp
-
-## 復習の核
+<!-- explanation:reviewAdvice -->
 
 - 素数を法とするべき乗で、具体的な値ではなく全要素の周期分布だけを知りたいなら、原始根を仮定して指数の円周に移せないか考える。
 - 約数和が素因数ごとの重みの積なら、各指数の選び方を総当たりせず、局所和の積を組み立てる。
 
-## 計算量と制約
-
-### 時間
-
-$$P-1$$ の試し割りに $$O(\sqrt{P})$$。各素因数の指数にわたる和の計算に $$O(\log P)$$、全体は $$O(\sqrt P)$$。
-
-### 空間
-
-素因数を見つけた時点で局所和を掛けるため、追加領域は $$O(1)$$。
-
-### 制約との対応
-
-$$P\le10^{12}$$ でも試し割りの範囲は最大 $$10^6$$。原始根の探索や約数の全列挙は行わない。
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 

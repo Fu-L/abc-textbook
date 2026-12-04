@@ -1,7 +1,9 @@
 ---
 title: "ABC212-H — Nim Counting"
 draft: true
-authoringUnit: {"problemId":"abc212-h","docPath":"src/content/docs/problems/mathematics/outcome-factor-separable-linear-transform/outcome-factor-separable-linear-transform-shard-001/abc212-h.md","learningOutcomeIds":["outcome-factor-separable-linear-transform"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-game","unit-modular-arithmetic"],"excludedTopics":["分離可能線形変換・Walsh–Hadamard変換の発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-separable-linear-transform","tag-game-grundy-dp","tag-modular-arithmetic"],"sourceRevisionIds":["source-abc212-editorial-2359-f9d87ccd5416d18dffb837aeec421ac629ded4d482abbc978a9039a7e7de81bc","source-abc212-h-problem-6d59df27e1ea2613396368476fb4fd191681ddd9c65d0af29f3e91fed9a03e93"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"Nim では XOR が 0 の局面から合法手で 0 を保つことはできない。非零なら XOR の最高位ビットが立つ山を一つ選び、その大きさと現在の XOR の排他的論理和へ減らせば、全体を 0 にできる。その山では最高の変化ビットが 1 から 0 になるので合法な減少である。終局は XOR 0 だから勝敗判定が成り立つ。XOR が非零のとき、立っているビットを一つ選んでマスクの同じビットを反転すると、符号和の項が反対符号のペアに分かれる。XOR が 0 なら全項が 1 で、符号和を $$B$$ で割ると判定になる。マスクごとの符号は山ごとの積に分解でき、各山の選択が独立で順序付きなので、その和は山の個数 $$m$$ に対して $$W_s^m$$ になる。従って全マスク・全長に足した式は敗北配置をちょうど一度ずつ数え、全配置から除けばよい。","sourceRevisionIds":["source-abc212-editorial-2359-f9d87ccd5416d18dffb837aeec421ac629ded4d482abbc978a9039a7e7de81bc","source-abc212-h-problem-6d59df27e1ea2613396368476fb4fd191681ddd9c65d0af29f3e91fed9a03e93"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-factor-separable-linear-transform"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"2 2\n1 2","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式の入力例 1 を実行して出力例 1 と照合する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-factor-separable-linear-transform/outcome-factor-separable-linear-transform-shard-001/abc212-h.md","expectedResult":"4","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc212-h","docPath":"src/content/docs/problems/mathematics/outcome-factor-separable-linear-transform/outcome-factor-separable-linear-transform-shard-001/abc212-h.md","learningOutcomeIds":["outcome-factor-separable-linear-transform"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-game","unit-modular-arithmetic"],"excludedTopics":["分離可能線形変換・Walsh–Hadamard変換の発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-separable-linear-transform","tag-game-grundy-dp","tag-modular-arithmetic"],"sourceRevisionIds":["source-abc212-editorial-2359-f9d87ccd5416d18dffb837aeec421ac629ded4d482abbc978a9039a7e7de81bc","source-abc212-h-problem-6d59df27e1ea2613396368476fb4fd191681ddd9c65d0af29f3e91fed9a03e93"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"Nim では XOR が 0 の局面から合法手で 0 を保つことはできない。非零なら XOR の最高位ビットが立つ山を一つ選び、その大きさと現在の XOR の排他的論理和へ減らせば、全体を 0 にできる。その山では最高の変化ビットが 1 から 0 になるので合法な減少である。終局は XOR 0 だから勝敗判定が成り立つ。XOR が非零のとき、立っているビットを一つ選んでマスクの同じビットを反転すると、符号和の項が反対符号のペアに分かれる。XOR が 0 なら全項が 1 で、符号和を $$B$$ で割ると判定になる。マスクごとの符号は山ごとの積に分解でき、各山の選択が独立で順序付きなので、その和は山の個数 $$m$$ に対して $$W_s^m$$ になる。従って全マスク・全長に足した式は敗北配置をちょうど一度ずつ数え、全配置から除けばよい。","sourceRevisionIds":["source-abc212-editorial-2359-f9d87ccd5416d18dffb837aeec421ac629ded4d482abbc978a9039a7e7de81bc","source-abc212-h-problem-6d59df27e1ea2613396368476fb4fd191681ddd9c65d0af29f3e91fed9a03e93"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-factor-separable-linear-transform"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"2 2\n1 2","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式の入力例 1 を実行して出力例 1 と照合する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-factor-separable-linear-transform/outcome-factor-separable-linear-transform-shard-001/abc212-h.md","expectedResult":"4","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -15,11 +17,19 @@ authoringUnit: {"problemId":"abc212-h","docPath":"src/content/docs/problems/math
 - [ゲーム状態の勝敗とGrundy数](src/content/docs/learn/dynamic-programming/dp-game.md) — 状態遷移を設計できることを前提に、後続状態の勝敗やGrundy数から現在局面を分類する。
 - [法上の四則演算・高速累乗・逆元](src/content/docs/learn/number-theory/modular-arithmetic.md) — 剰余を正規化して加減乗算し、二分累乗と逆元の存在条件を使って法上の除算や確率を計算する。
 
-## 考察
+## 問題の要約
+
+<!-- explanation:summary -->
+
+山を 1 個以上 $$N$$ 個以下並べ、各山の石の数を $$K$$ 種類の候補から独立に選ぶ。双方が最善を尽くしたとき、Nim で先手が勝つ並べ方を数える。山の順序は区別する。石の数は 16 ビットに収まり、$$N\le2\times10^5$$。 答えは $$998244353$$ で割った余り。
+
+<!-- /explanation:summary -->
+
+## 解法の考察
+
+<!-- explanation:reasoning -->
 
 先手が負ける配置だけに絞ると、知りたいのは XOR が 0 になる個数。ビットの偶奇を符号で表すと、配置全体の計算を山一つの計算へ分けられる。
-
-石の山を 1 個以上 $$N$$ 個以下並べ、各山の大きさを候補 $$A_1,\ldots,A_K$$ から独立に選ぶ。順序を区別した初期配置のうち、Nim で先手が勝つものを数える。山の大きさは 16 ビット以内だが、山の個数は最大 $$2\times10^5$$ ある。
 
 ### XOR の値を全部知る必要はない
 
@@ -49,25 +59,41 @@ $$
 \text{答え}=G(K)-B^{-1}\sum_{s=0}^{B-1}G(W_s).
 $$
 
-## 典型の発動条件
+<!-- /explanation:reasoning -->
 
-### 独立な選択を、変換で積に変える
-
-XOR のように添字の合成に規則がある数え上げでは、その合成を積に写す関数を探す。XOR ならビットの線形な偶奇が使える。マスクごとの符号和を作る変換は、各ビットについて同じ和・差を適用するので、全マスクと全値を組み合わせずに済む。XOR ではない添字の合成に、この符号が使えるとは限らない。
-
-### 等比和も、長い操作の前計算と同じ発想でまとめる
-
-固定した $$w$$ について、長さ $$a$$ と $$b$$ の等比和を連結すれば、後半には $$w^a$$ 倍を掛ける。長さごとにべきと和をそろえて持てば、同じ長さを二つ合わせる操作と、必要な長さを足す操作が同じ式で書ける。剰余環で除算が難しい場合にも使える。
-
-## 問題固有の要素
+<!-- explanation:problemSpecificElements -->
 
 各山の候補は同じで、どの場所でも独立に選べる。この二条件があるため、マスクごとの寄与が異なる和の積ではなく、同じ値のべきになる。値が相異なるので、出現表は値が候補かどうかの 0/1 でよい。
 
-## 正当性
+<!-- /explanation:problemSpecificElements -->
+
+<!-- explanation:correctness -->
 
 Nim では XOR が 0 の局面から合法手で 0 を保つことはできない。非零なら XOR の最高位ビットが立つ山を一つ選び、その大きさと現在の XOR の排他的論理和へ減らせば、全体を 0 にできる。その山では最高の変化ビットが 1 から 0 になるので合法な減少である。終局は XOR 0 だから勝敗判定が成り立つ。XOR が非零のとき、立っているビットを一つ選んでマスクの同じビットを反転すると、符号和の項が反対符号のペアに分かれる。XOR が 0 なら全項が 1 で、符号和を $$B$$ で割ると判定になる。マスクごとの符号は山ごとの積に分解でき、各山の選択が独立で順序付きなので、その和は山の個数 $$m$$ に対して $$W_s^m$$ になる。従って全マスク・全長に足した式は敗北配置をちょうど一度ずつ数え、全配置から除けばよい。
 
-## 実装上の注意
+<!-- /explanation:correctness -->
+
+<!-- explanation:time -->
+
+変換に $$O(B\log B)$$、全成分の等比和に $$O(B\log(N+1))$$。入力も含め $$O(K+B(\log B+\log(N+1)))$$。
+
+<!-- /explanation:time -->
+
+<!-- explanation:space -->
+
+長さ $$B$$ の配列をその場で変換するので $$O(B)$$。
+
+<!-- /explanation:space -->
+
+<!-- explanation:constraintConsistency -->
+
+$$B=65536$$ で変換は 16 段、$$N\le2\times10^5$$ なので等比和は最大 18 段。各成分で $$N$$ 項を列挙したり、山候補とマスクの全組を調べたりする必要はない。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
 
 変換中は負の符号も法の剰余として扱う。$$B$$ での割り算は、$$B$$ が法と互いに素なので逆元を掛ける。`geom` は現在選んだブロックの前に次のブロックを付け、後ろにある項をその長さだけずらす。長さ 0 の和を初期値 0 とし、最後も定数項は含めない。
 
@@ -126,25 +152,29 @@ int main() {
 }
 ```
 
-## 復習の核
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 独立な選択を、変換で積に変える
+
+XOR のように添字の合成に規則がある数え上げでは、その合成を積に写す関数を探す。XOR ならビットの線形な偶奇が使える。マスクごとの符号和を作る変換は、各ビットについて同じ和・差を適用するので、全マスクと全値を組み合わせずに済む。XOR ではない添字の合成に、この符号が使えるとは限らない。
+
+### 等比和も、長い操作の前計算と同じ発想でまとめる
+
+固定した $$w$$ について、長さ $$a$$ と $$b$$ の等比和を連結すれば、後半には $$w^a$$ 倍を掛ける。長さごとにべきと和をそろえて持てば、同じ長さを二つ合わせる操作と、必要な長さを足す操作が同じ式で書ける。剰余環で除算が難しい場合にも使える。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
 
 - ビットごとの偶奇を数えたいときは、偶奇を符号にして、XOR の結合を掛け算に移せないか考える。
 - XOR 畳み込みを使う問題でも、欲しいのが特定の値だけなら、逆変換全体ではなくその係数を取り出す式を探す。
 - 等比和の割り算で特殊値が出るなら、べきと和を一組にしてブロックを連結する。
 
-## 計算量と制約
-
-### 時間
-
-変換に $$O(B\log B)$$、全成分の等比和に $$O(B\log(N+1))$$。入力も含め $$O(K+B(\log B+\log(N+1)))$$。
-
-### 空間
-
-長さ $$B$$ の配列をその場で変換するので $$O(B)$$。
-
-### 制約との対応
-
-$$B=65536$$ で変換は 16 段、$$N\le2\times10^5$$ なので等比和は最大 18 段。各成分で $$N$$ 項を列挙したり、山候補とマスクの全組を調べたりする必要はない。
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 

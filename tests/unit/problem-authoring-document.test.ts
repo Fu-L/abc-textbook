@@ -28,6 +28,26 @@ describe('co-located full Problem document', () => {
     expect(read.body).not.toContain('追加前提:');
     expect(read.body).toContain('この解説で扱わないこと:');
   });
+  it('keeps the skill reading order without making validation fields headings', () => {
+    const unit = structuredClone(fixture);
+    unit.sections.summary = '条件を満たす組の数を数える。';
+    const doc = renderProblemAuthoringDocument(unit, 'ABC212 G', links);
+    const read = readProblemAuthoringDocument(doc);
+    expect(read.unit).toEqual(unit);
+    expect(renderProblemAuthoringDocument(read.unit, read.title, links)).toBe(doc);
+    expect(read.body.match(/^## .+$/gmu)).toEqual([
+      '## 学習の位置',
+      '## 問題の要約',
+      '## 解法の考察',
+      '## C++23 実装例',
+      '## 復習ポイント',
+      '## 出典',
+    ]);
+    expect(doc).toContain('headingAliases:');
+    expect(() =>
+      readProblemAuthoringDocument(doc.replace('<!-- /explanation:correctness -->', '')),
+    ).toThrow(/AUTHORING_SECTION_END_MISSING/);
+  });
   it('round-trips documents without legacy skill or optional blocks', () => {
     const unit = structuredClone(fixture);
     delete unit.skill;

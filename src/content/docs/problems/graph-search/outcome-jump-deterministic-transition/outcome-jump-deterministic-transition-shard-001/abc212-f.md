@@ -1,7 +1,9 @@
 ---
 title: "ABC212-F — Greedy Takahashi"
 draft: true
-authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","learningOutcomeIds":["outcome-jump-deterministic-transition"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":[],"excludedTopics":["doubling・binary liftingの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-binary-lifting"],"sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"都市別の下限探索は、開始時点および各便の到着時点で問題の規則どおりの便を一意に返す。各後続便の到着時刻は前の便より遅く、観測前に到着する便は連鎖の接頭辞になる。最初の便がその接頭辞に入る場合、残りに進める回数を上位の二進桁から試せば、その接頭辞の末尾まで進む。次便が観測前に出発済みならその車内、そうでなければ最後に降りた都市にいる。接頭辞が空の場合も、同じ出発判定を最初の便に適用すれば、車内と開始都市を区別できる。","sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-jump-deterministic-transition"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"3 2 3\n1 2 1 3\n2 3 3 5\n1 1 5\n2 2 3\n1 3 2","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式の入力例 1 を実行して出力例 1 と照合する。"],"executionTarget":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","expectedResult":"2 3\n2\n3","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","learningOutcomeIds":["outcome-jump-deterministic-transition"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":[],"excludedTopics":["doubling・binary liftingの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-binary-lifting"],"sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":5,"claims":[{"key":"correctness","text":"都市別の下限探索は、開始時点および各便の到着時点で問題の規則どおりの便を一意に返す。各後続便の到着時刻は前の便より遅く、観測前に到着する便は連鎖の接頭辞になる。最初の便がその接頭辞に入る場合、残りに進める回数を上位の二進桁から試せば、その接頭辞の末尾まで進む。次便が観測前に出発済みならその車内、そうでなければ最後に降りた都市にいる。接頭辞が空の場合も、同じ出発判定を最初の便に適用すれば、車内と開始都市を区別できる。","sourceRevisionIds":["source-abc212-editorial-2362-aea76636a7c36404d7fbd71626002882ba2187c3d8d979b8c9005a8cb482628a","source-abc212-f-problem-62eaab628a2d9150c7f51b5a8a376dc3f779544501a3fe52df15eaafa0ea3e2b"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-jump-deterministic-transition"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"3 2 3\n1 2 1 3\n2 3 3 5\n1 1 5\n2 2 3\n1 3 2","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式の入力例 1 を実行して出力例 1 と照合する。"],"executionTarget":"src/content/docs/problems/graph-search/outcome-jump-deterministic-transition/outcome-jump-deterministic-transition-shard-001/abc212-f.md","expectedResult":"2 3\n2\n3","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -10,11 +12,19 @@ authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/grap
 
 - 一意な遷移の2の冪回先を前計算し、巨大回数後の状態または区間到達を求められる。
 
-## 考察
+## 問題の要約
+
+<!-- explanation:summary -->
+
+都市ごとのバスの時刻表がある。各クエリでは、時刻 $$X$$ に都市 $$Y$$ を出発点として、その時点から乗れる最も早い便への乗り継ぎを繰り返す。時刻 $$Z$$ にいる都市、または乗車中の便の出発都市と到着都市を答える。バスの出発・到着は半整数時刻、クエリは整数時刻で、同時刻の乗り継ぎは可能。都市・便・クエリはいずれも最大 $$10^5$$。
+
+<!-- /explanation:summary -->
+
+## 解法の考察
+
+<!-- explanation:reasoning -->
 
 同じバスに乗った後の旅程は、どこから何時に来たかに依存しない。次便へのつながりを共有し、観測時刻までに降りた便をまとめて飛ばせば、クエリごとに全旅程を追わずに済む。
-
-時刻表に従い、今いる都市で次に出発するバスに必ず乗る。クエリごとに開始時刻 $$X$$ と開始都市 $$Y$$ が違い、整数時刻 $$Z$$ にいる都市、または乗っているバスの区間を答える。乗り換えに選択肢はなく、同時刻に到着・出発するバスには乗り継げる。
 
 ### 都市ではなく「乗った便」に次の矢印を引く
 
@@ -30,25 +40,41 @@ authoringUnit: {"problemId":"abc212-f","docPath":"src/content/docs/problems/grap
 
 例えば 1→2 の便がラベル 2 に出発しラベル 5 に到着し、2→3 の便がラベル 5 に出発しラベル 8 に到着するとする。開始時刻が 2 なら、観測時刻 5 ではまだ最初の車内、6 では二本目の車内、9 では都市 3 にいる。時刻ラベルの等号は**乗り継ぎでは可、観測では未到着**だと、ここで区別できる。
 
-## 典型の発動条件
+<!-- /explanation:reasoning -->
 
-### 下限探索で「次の一手」を作る
-
-候補のうち、しきい値以上で最小のものが欲しいなら、候補を検索対象ごとに分けてから時刻順に並べる。ここでは都市を分けないと別の都市から出る便が混ざる。また、「時刻以上」が条件なので、同値まで探せる下限探索を使う。
-
-### 決定的な遷移と、単調な停止条件
-
-各状態から次が一意なら、遷移を何回も合成した表をクエリ間で使い回せる。さらに軌道上で条件が真から偽に一度しか変わらなければ、大きなジャンプから試すだけで境界を見つけられる。外側で回数を二分探索し、毎回ダブリングで着地点を求めると対数が一つ増える。逆に、途中で偽から真へ戻る条件では、着地先だけを調べるこの方法は使えない。
-
-## 問題固有の要素
+<!-- explanation:problemSpecificElements -->
 
 ラベル $$T_i$$ の到着は実時刻 $$T_i+0.5$$ なので、整数の観測時刻 $$Z$$ より前に到着している条件は $$T_i<Z$$。出発済みも $$S_i<Z$$。一方で便から便への乗り換えは半整数同士の比較だから $$T_i\le S_j$$。同じデータでも比較する相手が違う。
 
-## 正当性
+<!-- /explanation:problemSpecificElements -->
+
+<!-- explanation:correctness -->
 
 都市別の下限探索は、開始時点および各便の到着時点で問題の規則どおりの便を一意に返す。各後続便の到着時刻は前の便より遅く、観測前に到着する便は連鎖の接頭辞になる。最初の便がその接頭辞に入る場合、残りに進める回数を上位の二進桁から試せば、その接頭辞の末尾まで進む。次便が観測前に出発済みならその車内、そうでなければ最後に降りた都市にいる。接頭辞が空の場合も、同じ出発判定を最初の便に適用すれば、車内と開始都市を区別できる。
 
-## 実装上の注意
+<!-- /explanation:correctness -->
+
+<!-- explanation:time -->
+
+都市別リストのソート、全便の次便探索とジャンプ表の構築に $$O(N+M\log(M+1))$$、各クエリに $$O(\log(M+1))$$。合計は $$O(N+(M+Q)\log(M+1))$$。
+
+<!-- /explanation:time -->
+
+<!-- explanation:space -->
+
+都市別リストとバス配列、ジャンプ表を持ち、クエリは順次処理するので $$O(N+M\log(M+1))$$。
+
+<!-- /explanation:space -->
+
+<!-- explanation:constraintConsistency -->
+
+$$N,M,Q$$ は最大 $$10^5$$。時刻の最大値 $$10^9$$ に比例する配列は不要で、ジャンプ表は最大 17 段で足りる。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
 
 便が存在しないことは -1 で表し、添字に使う前に確認する。まだ何も降りていないときの現在都市は開始都市、すでに降りた便があるときは最後に降りた都市にしておくと、最後の車内判定を一箇所にまとめられる。
 
@@ -101,24 +127,28 @@ int main() {
 }
 ```
 
-## 復習の核
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 下限探索で「次の一手」を作る
+
+候補のうち、しきい値以上で最小のものが欲しいなら、候補を検索対象ごとに分けてから時刻順に並べる。ここでは都市を分けないと別の都市から出る便が混ざる。また、「時刻以上」が条件なので、同値まで探せる下限探索を使う。
+
+### 決定的な遷移と、単調な停止条件
+
+各状態から次が一意なら、遷移を何回も合成した表をクエリ間で使い回せる。さらに軌道上で条件が真から偽に一度しか変わらなければ、大きなジャンプから試すだけで境界を見つけられる。外側で回数を二分探索し、毎回ダブリングで着地点を求めると対数が一つ増える。逆に、途中で偽から真へ戻る条件では、着地先だけを調べるこの方法は使えない。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
 
 - 履歴を捨てられるイベントを状態に選び、入力の異なるクエリが同じ「次の状態」を再利用できるか考える。
 - ダブリングで長い経路の境界を探すときは、着地先だけを見て途中を飛ばしてよい単調性を確認する。
 
-## 計算量と制約
-
-### 時間
-
-都市別リストのソート、全便の次便探索とジャンプ表の構築に $$O(N+M\log(M+1))$$、各クエリに $$O(\log(M+1))$$。合計は $$O(N+(M+Q)\log(M+1))$$。
-
-### 空間
-
-都市別リストとバス配列、ジャンプ表を持ち、クエリは順次処理するので $$O(N+M\log(M+1))$$。
-
-### 制約との対応
-
-$$N,M,Q$$ は最大 $$10^5$$。時刻の最大値 $$10^9$$ に比例する配列は不要で、ジャンプ表は最大 17 段で足りる。
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 
