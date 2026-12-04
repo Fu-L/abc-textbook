@@ -168,29 +168,18 @@ describe('explanation authoring skill contract', () => {
       path.endsWith('/templates/abbreviated-explanation.md'),
     )?.content;
 
-    expect(writingPolicy).toContain('自然な考察ロードマップ');
-    expect(writingPolicy).toContain('正解から逆算した一直線のこじつけは避ける');
-    expect(writingPolicy).toContain('AtCoder赤コーダー相当');
-    expect(writingPolicy).toContain('部分集合の部分集合は O(3^N)');
-    expect(writingPolicy).toContain('転倒数を Fenwick Tree で数える');
-    expect(writingPolicy).toContain('約数の個数は意外と少ない');
-    expect(writingPolicy).toContain('最大値の最小化は二分探索');
-    expect(writingPolicy).toContain('操作の順番を逆から考える');
-    expect(writingPolicy).toContain('実は不変量が存在する');
-    expect(writingPolicy).toContain('実は状態数が少ない');
-    expect(writingPolicy).toContain('ARC、AGC、Codeforces Div. 1（CF Div1）、UCUP');
-    expect(writingPolicy).toContain('個数制限は設けない');
-    expect(writingPolicy).toContain('典型要素');
-    expect(writingPolicy).toContain('問題固有の要素');
-    expect(writingPolicy).toContain('復習時の助言と文体');
-    expect(writingPolicy).toContain('`full`');
-    expect(writingPolicy).toContain('`similar`');
-    expect(writingPolicy).toContain('`supplement`');
-    expect(fullTemplate).toContain('<!-- sections.reasoning');
-    expect(fullTemplate).toContain('## 典型の発動条件');
-    expect(fullTemplate).toContain('## 復習の核');
-    expect(abbreviatedTemplate).toContain('<!-- sections.differences');
-    expect(abbreviatedTemplate).toContain('復習の核');
+    expect(writingPolicy).toContain('指定された「競プロ問題解説」スキル');
+    expect(writingPolicy).toContain('新稿ができるまで旧解説の本文・見出し・コード・論証は読まない');
+    expect(writingPolicy).toContain('問題によって構成を柔軟に変えてよい');
+    expect(writingPolicy).toContain('内部の検証とユーザーに提示する解説の執筆は完全に分離する');
+    expect(writingPolicy).not.toContain('品質サンプルを読む');
+    expect(fullTemplate?.match(/^## .+$/gmu)).toEqual([
+      '## 問題の要約',
+      '## 解法の考察',
+      '## C++23 実装例',
+      '## 復習ポイント',
+    ]);
+    expect(abbreviatedTemplate).toContain('このファイルは新稿の文章・構成を指示しない');
     expect(combinedSkill).not.toMatch(/(?:^|[\s`/])prompt\.md(?:$|[\s`])/m);
   });
 
