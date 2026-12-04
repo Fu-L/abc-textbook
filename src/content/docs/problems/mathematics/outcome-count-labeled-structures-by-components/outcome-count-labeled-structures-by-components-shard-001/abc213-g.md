@@ -1,7 +1,7 @@
 ---
 title: "ABC213-G — Connectivity 2"
 draft: true
-authoringUnit: {"problemId":"abc213-g","docPath":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-subset-state","unit-generating-functions"],"excludedTopics":["label付き連結成分分解・exponential formulaの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-labeled-component-decomposition","tag-subset-bitmask-dp"],"sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":1,"claims":[{"key":"correctness","text":"各部分グラフの基準頂点の連結成分Tは一意である。内部はf(T)通り、補集合内部は2^{e(S\\T)}通り、境界辺は不採用に固定する。この分類で非連結分を全グラフ数から引くとf(S)を得る。同様に1とkを含む成分Sを合計すればその二頂点が連結なグラフだけを一度数える。","sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+authoringUnit: {"problemId":"abc213-g","docPath":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-subset-state","unit-generating-functions"],"excludedTopics":["label付き連結成分分解・exponential formulaの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-labeled-component-decomposition","tag-subset-bitmask-dp"],"sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":2,"claims":[{"key":"correctness","text":"頂点 1 を含む集合 $$S$$ 内で辺を選んだどの結果にも、1 が属する成分 $$U$$ が一意にある。成分内は連結、成分外は任意、両者をまたぐ辺は全て不採用である。この三条件を満たす選択は逆にすべて成分 $$U$$ を与え、個数は積 $$C(U)A(S\\setminus U)$$ になる。真部分集合の項を自由な選択総数から除けば、成分が $$S$$ 全体である結果だけが残る。同じ分解を全頂点で行い、$$k$$ を含む成分について足せば、1 と $$k$$ が連結な結果に過不足がない。","sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"3 2\n1 2\n2 3","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","expectedResult":"2\n1","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -17,77 +17,114 @@ authoringUnit: {"problemId":"abc213-g","docPath":"src/content/docs/problems/math
 
 ## 考察
 
-頂点集合 S の内部にある元グラフの辺数を e(S) とすると、S 上で選べる全ての部分グラフは各辺を選ぶか否かで 2 の e(S) 乗個ある。
+辺を残すかどうかではなく、**頂点 1 の連結成分に誰が入るか**で分類する。成分が決まれば、その外側は自由に辺を選べる。この「外側は自由」を使うと、連結な選び方だけを全体から引き算で取り出せる。
 
-頂点 1 と頂点 k が連結である部分グラフは、頂点 1 を含む連結成分 S を一意に取り出すことで分類できる。
+$$N\le17$$ の単純無向グラフがある。元の辺の部分集合を選んで得られるグラフのうち、頂点 1 と各頂点 $$k$$ が連結になるものをそれぞれ数える。答えは $$998244353$$ を法とする。
 
-棄却する候補: 元グラフの各辺を使うかどうか全て列挙し、そのたびに頂点 1 から連結性を調べる。
+### 小さいのは辺数ではなく頂点数
 
-辺数に対して指数個の部分グラフがあり、M が大きい制約では列挙できない。
+辺の部分集合は最大 $$2^{136}$$ あるので直接試せない。一方、頂点集合ならすべてで $$2^N$$ 個しかない。選んだ辺の集合から「頂点 1 が到達できる頂点」を取り出せば、答えに必要な相手が一斉に分かる。
 
-採用する候補: 頂点部分集合ごとに、その集合全体を連結にする辺選択数を、頂点 1 側の連結成分を固定する包除型の部分集合 DP で求める。
+頂点集合 $$S$$ の内部にある元の辺の本数を $$e(S)$$、内部での自由な選び方を $$A(S)=2^{e(S)}$$ とする。また、1 を含む集合 $$S$$ について、内部の辺だけから選んで $$S$$ 全体が連結になる個数を $$C(S)$$ とする。$$C(S)$$ が分かれば、全頂点集合 $$V$$ で 1 の成分がちょうど $$S$$ となる個数は $$C(S)A(V\setminus S)$$。成分の境界をまたぐ辺は全て消す必要があるので、境界からは倍率が付かない。
 
-N が小さいことを利用し、辺部分集合ではなく頂点部分集合とその部分集合の列挙へ計算対象を移せる。
+### 連結でない場合を、根の成分で振り分ける
 
-連結グラフ数 f(S) は全グラフ数から、固定した基準頂点を含む真部分集合 T がその連結成分になる場合を全て引けば得られる。
+集合 $$S$$ 内の辺を自由に選んだとき、頂点 1 の成分を $$U$$ とする。$$U$$ が $$S$$ の真部分集合なら、連結部分の個数はすでに小さい集合で求めた $$C(U)$$、残りの部分は $$A(S\setminus U)$$。異なる $$U$$ の間に重複はない。したがって、
 
-基準頂点を T に必ず含めることで、非連結グラフを基準頂点の連結成分によりちょうど一度だけ数えられる。残りの頂点集合は $$S\setminus T$$ であり、そこでの辺選択は $$2^{e(S\setminus T)}$$ 通りである。
+$$
+C(S)=A(S)-\sum_{\{1\}\subseteq U\subsetneq S}C(U)A(S\setminus U).
+$$
 
-各頂点集合の内部辺数から全部分グラフ数 $$2^{e(S)}$$ を作り、基準頂点の連結成分による再帰で連結数を求めた後、1 と k を含む成分 S と外側の自由な辺選択を合成する。
+例えば辺が 1–2 と 2–3 だけのとき、全体の選び方は 4。1 の成分が $$\{1\}$$ なら 2–3 を自由に選べるので 2 通り、$$\{1,2\}$$ なら 1 通り、$$\{1,3\}$$ なら 0 通り。差し引いて全体が連結なのは 1 通り。頂点 2 の答えには成分 $$\{1,2\}$$ と $$\{1,2,3\}$$ の寄与が入り、2 になる。
+
+実装では 1 のビットを固定し、残りのビットについてマスクを昇順に処理する。真部分集合のマスクは元のマスクより小さい。最後に各集合の寄与を、その集合に入っている 1 以外の頂点すべてへ加える。
 
 ## 典型の発動条件
 
-### 連結成分を固定する数え上げ
+### 根の成分で分解すると、非連結を重複なく引ける
 
-発動条件: 全グラフの数は容易だが、頂点集合全体が連結な場合だけを数えたいとき。
+「ある切断をまたぐ辺がない」だけで非連結を数えると、一つのグラフに複数の切り方があり、重複する。根を固定し、根から到達できる集合を分類キーにすると、各グラフが一か所だけに入る。部分の選択が独立かどうかは、境界の辺が全て不採用に固定されることから確認できる。
 
-基準頂点を含む連結成分 T を一意な証人として、全グラフ数から非連結な場合を差し引く。
+### 部分集合の内側も列挙する
 
-### 部分集合 DP と部分集合列挙
-
-発動条件: 頂点数は小さく、集合 S ごとにその部分集合 T を走査する再帰が自然に現れるとき。
-
-ビット集合 S の真部分集合 T のうち基準頂点を含むものを列挙し、連結成分と残りのグラフ数を掛ける。
+各頂点が「外側の集合にいない」「外側だけにいる」「内側にもいる」の三択を取ると考えると、集合とその部分集合の全ペアは $$3^n$$ 個。根のビットを固定できる本問では、三択が必要なのは $$N-1$$ 頂点だけになる。二つの集合が自由なら $$4^n$$ なので、包含制約を使って列挙することが重要。
 
 ## 問題固有の要素
 
-頂点 1 の成分が S と決まると、S と外部を結ぶ辺は全て不使用でなければならず、外部内部の辺だけが自由に選べる。
-
-別の問題へ持ち帰る視点: 特定頂点の連結成分で対象を分類するときは、成分内部・成分外部・境界をまたぐ辺の三種類へ分けて自由度を数える。
+全ての問いが同じ頂点 1 を共有する。そのため、頂点ごとに連結性を数え直す必要はなく、1 の成分を一つ決めた時点で、その成分に含まれる相手全てへ同じ寄与を足せる。
 
 ## 正当性
 
-各部分グラフの基準頂点の連結成分Tは一意である。内部はf(T)通り、補集合内部は2^{e(S\T)}通り、境界辺は不採用に固定する。この分類で非連結分を全グラフ数から引くとf(S)を得る。同様に1とkを含む成分Sを合計すればその二頂点が連結なグラフだけを一度数える。
+頂点 1 を含む集合 $$S$$ 内で辺を選んだどの結果にも、1 が属する成分 $$U$$ が一意にある。成分内は連結、成分外は任意、両者をまたぐ辺は全て不採用である。この三条件を満たす選択は逆にすべて成分 $$U$$ を与え、個数は積 $$C(U)A(S\setminus U)$$ になる。真部分集合の項を自由な選択総数から除けば、成分が $$S$$ 全体である結果だけが残る。同じ分解を全頂点で行い、$$k$$ を含む成分について足せば、1 と $$k$$ が連結な結果に過不足がない。
 
 ## 実装上の注意
 
-- f(S) の再帰では S 内の固定頂点を一つ選び、T はその頂点を含む真部分集合だけに限定する。
-- 各集合の内部辺数と 2 の冪を事前計算し、減算結果を法 998244353 の範囲へ正規化する。
+内部辺数は集合から頂点を一つ外し、その頂点と残りの集合を結ぶ辺の数だけ増やして求める。部分マスク 0 は「根だけの成分」を表すため除外しない。全体が根だけの場合は引く項がなく、連結な選択数は 1。
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+constexpr int MOD = 998244353;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, m;
+    cin >> n >> m;
+    vector<unsigned> adj(n);
+    for (int i = 0, a, b; i < m; ++i) {
+        cin >> a >> b;
+        --a; --b;
+        adj[a] |= 1u << b;
+        adj[b] |= 1u << a;
+    }
+    int lim = 1 << n, full = lim - 1;
+    vector<int> power(m + 1, 1), edges(lim), all(lim, 1), conn(lim), ans(n);
+    for (int i = 1; i <= m; ++i) power[i] = 2 * power[i-1] % MOD;
+    for (int s = 1; s < lim; ++s) {
+        int v = countr_zero(static_cast<unsigned>(s));
+        int rest = s & (s - 1);
+        edges[s] = edges[rest] + popcount(adj[v] & static_cast<unsigned>(rest));
+        all[s] = power[edges[s]];
+    }
+    for (int s = 1; s < lim; s += 2) {
+        int x = all[s];
+        int rest = s ^ 1;
+        for (int t = rest; t != 0;) {
+            t = (t - 1) & rest;  // Proper submask; also process t = 0.
+            int u = t | 1;
+            x -= 1LL * conn[u] * all[s ^ u] % MOD;
+            if (x < 0) x += MOD;
+        }
+        conn[s] = x;
+        int ways = 1LL * x * all[full ^ s] % MOD;
+        for (int t = rest; t != 0; t &= t - 1) {
+            int v = countr_zero(static_cast<unsigned>(t));
+            ans[v] += ways;
+            if (ans[v] >= MOD) ans[v] -= MOD;
+        }
+    }
+    for (int v = 1; v < n; ++v) cout << ans[v] << '\n';
+}
+```
 
 ## 復習の核
 
-- 連結性の数え上げでは、非連結な対象を一意に代表する「固定頂点を含む成分」を先に選ぶ。
-- 最終式で S の外側を自由に数える前に、境界辺が不使用で固定される理由を成分の最大性から確認する。
+非連結を引くとき、正規の分解がなければ部分集合による分類は重複する。到達集合や最小番号を持つ成分など、どの結果からも一意に決まる要素を先に固定できるか考える。
 
 ## 計算量と制約
 
 ### 時間
 
-O(3^N+N²2^N)。
+内部辺数の前計算は $$O(2^N+M)$$。根以外の部分マスク列挙に $$O(3^{N-1})$$、最後の配布に $$O(N2^{N-1})$$。
 
 ### 空間
 
-O(2^N+N²)。
+内部辺数・自由選択数・根を含む集合の DP を保持して $$O(2^N)$$。
 
 ### 制約との対応
 
-公式制約の確認範囲（時間制限3秒、メモリ制限1024 MiB）:
-
-- $$2 \leq N \leq 17$$
-- $$0 \leq M \leq \frac{N(N-1)}{2}$$
-- $$1 \leq a_i \lt b_i \leq N$$
-- $$i \neq j$$ ならば $$(a_i, b_i) \neq (a_j, b_j)$$
-- 入力はすべて整数
+$$N=17$$ でも根を除いた全包含ペアは $$3^{16}=43\,046\,721$$ 個。辺の採否を直接列挙するのとは異なり、頂点数の上限を使っている。
 
 ## 出典
 

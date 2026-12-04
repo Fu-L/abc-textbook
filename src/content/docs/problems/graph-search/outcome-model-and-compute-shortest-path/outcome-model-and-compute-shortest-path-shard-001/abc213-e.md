@@ -1,7 +1,7 @@
 ---
 title: "ABC213-E — Stronger Takahashi"
 draft: true
-authoringUnit: {"problemId":"abc213-e","docPath":"src/content/docs/problems/graph-search/outcome-model-and-compute-shortest-path/outcome-model-and-compute-shortest-path-shard-001/abc213-e.md","learningOutcomeIds":["outcome-model-and-compute-shortest-path"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-state-graph-search"],"excludedTopics":["最短路モデルの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-shortest-path"],"sourceRevisionIds":["source-abc213-e-problem-624292782f4c8b364f18dc594853524d1d33202469ad5e99cae8bafb8fdb49cf","source-abc213-editorial-2397-60e8361c70415c0dfa7bed299c0772eb609d9a5146949cc6a4184e0d40204db0"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"一回のパンチで到達できる範囲への重み1辺は、その場でパンチを使えば実現できる。逆に実操作では、選んだ2×2領域を初めて使う直前までパンチを遅らせられる。その領域を抜けるまでの移動は、パンチ地点から重み1辺でまとめて表せ、元から通路の移動は重み0辺で表せる。既に壊した壁の上を歩く区間も同じ一回のパンチ辺に含められるため、どの実操作列も同数以下の重みを持つgraph walkへ写る。従ってgraph最短距離と最小パンチ数が一致し、0-1 BFSが答えを返す。","sourceRevisionIds":["source-abc213-e-problem-624292782f4c8b364f18dc594853524d1d33202469ad5e99cae8bafb8fdb49cf","source-abc213-editorial-2397-60e8361c70415c0dfa7bed299c0772eb609d9a5146949cc6a4184e0d40204db0"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+authoringUnit: {"problemId":"abc213-e","docPath":"src/content/docs/problems/graph-search/outcome-model-and-compute-shortest-path/outcome-model-and-compute-shortest-path-shard-001/abc213-e.md","learningOutcomeIds":["outcome-model-and-compute-shortest-path"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-state-graph-search"],"excludedTopics":["最短路モデルの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-shortest-path"],"sourceRevisionIds":["source-abc213-e-problem-624292782f4c8b364f18dc594853524d1d33202469ad5e99cae8bafb8fdb49cf","source-abc213-editorial-2397-60e8361c70415c0dfa7bed299c0772eb609d9a5146949cc6a4184e0d40204db0"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"グラフの無料の辺は元から道のマスへの歩行、有料の辺は現在地を含むか隣接する区画を一回壊して内部を歩く操作で実現できる。オフセットが条件内なら、現在地と行き先の距離が 2 の軸が高々一つなので、その軸に沿って手前一マスから行き先までを含む区画を選べる。隣接する入口も行き先も街の中にあり、必要なら残りの軸の一行または一列を街の内側から足せる。逆に、実際の経路を出発点からたどり、元から道のマスには無料で進む。次が塀なら、それを壊した実際のパンチの区画を一つ選び、その区画に経路が最後に入っているマスまで有料の辺で飛ぶ。以後その区画は選ばれないので、この変換で実際のパンチ数を超えない。両方向に移せるため最小パンチ数と最短距離が一致し、01-BFS がその距離を求める。","sourceRevisionIds":["source-abc213-e-problem-624292782f4c8b364f18dc594853524d1d33202469ad5e99cae8bafb8fdb49cf","source-abc213-editorial-2397-60e8361c70415c0dfa7bed299c0772eb609d9a5146949cc6a4184e0d40204db0"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-model-and-compute-shortest-path"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"5 5\n..#..\n#.#.#\n##.##\n#.#.#\n..#..","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/graph-search/outcome-model-and-compute-shortest-path/outcome-model-and-compute-shortest-path-shard-001/abc213-e.md","expectedResult":"1","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -16,57 +16,92 @@ authoringUnit: {"problemId":"abc213-e","docPath":"src/content/docs/problems/grap
 
 ## 考察
 
-元から通路への上下左右移動を0-cost edgeにする。壁を壊す一回の操作では、現在地に隣接する2×2領域の和集合へ進めるので、その到着候補にcost1 edgeを張る。この範囲は相対座標が|dr|,|dc|≤2かつmin(|dr|,|dc|)≤1のマスで、元の壁か通路かを問わない。
+壊した塀を全部覚える代わりに、**パンチ一回でどこまで進めるか**を先に列挙する。道を歩く移動とパンチ込みの移動を、それぞれコスト 0 と 1 の辺にできれば、必要なパンチ数は最短距離になる。
 
-破壊した壁集合を状態に加えず、この固定0/1 graphを0-1 BFSで探索する。cost0はdequeの前、cost1は後ろへ追加し、SからTまでの最小費用を求める。
+$$H\times W$$ の地図で、上下左右に隣接した道を歩ける。パンチ一回で選んだ $$2\times 2$$ の区画内を道にできる。左上から右下に着くまでの最小回数を求める。
+
+### 目の前の塀を、どの向きの区画で壊すか
+
+普通に歩ける範囲の中では、パンチを使う場所をまだ決めなくてよい。塀を越えたいとき、現在地から一歩で入れるマスを一つ選び、それを含む $$2\times 2$$ を壊せば、同じ区画のどのマスにも歩ける。たとえば今いる場所を $$(0,0)$$ とすると、右の $$(0,1)$$ から上側へ広げた区画を壊して $$(-1,2)$$ へ進める。逆に $$(2,2)$$ は、上下左右どちらから入る区画にも含まれない。
+
+この到達範囲を重ねると、行・列ともに差が 2 以下で、両方の差が 2 となる四隅を除いた範囲になる。境界では街の外の行き先を除く。この範囲への移動をパンチ一回とし、隣の**元から道だったマス**への移動を無料とする。
+
+### 壊したマスを忘れても、後で困らないか
+
+同じパンチで開いた場所に後で戻るなら、最初にその区画に入ったときに、そこを最後に通るマスまで区画内を歩いてしまえる。いったん外に出て戻る迂回を省いても、経路の続きを変える必要はない。したがって、最小回数を探すだけなら、過去に開けた塀を一つずつ状態に入れなくてよい。
 
 ## 典型の発動条件
 
-### 0-1 BFS
+### 辺の重みが 0 と 1 なら 01-BFS
 
-発動条件: グラフの辺重みが 0 と 1 だけで、頂点までの最小費用を求めるとき。
-
-無料の徒歩移動を deque の前、有料のパンチ移動を後ろへ追加して最小パンチ数を更新する。
-
-### 操作履歴の辺への圧縮
-
-発動条件: 環境を変更する操作があるが、必要になる直前へ遅延しても最適性が失われないとき。
-
-破壊済み壁集合を持たず、パンチ一回後に到達できる一定範囲のマスへ重み 1 の辺を張る。
+普通の BFS は一手あたりの重みが一定のときに使える。今回は同じ回数のパンチで届く道を先にすべて広げたい。距離 $$d$$ のマスを取り出し、無料移動で更新したマスは deque の先頭、有料移動で更新したマスは末尾に入れる。処理待ちの有効な距離は $$d$$ と $$d+1$$ に限られるので、この操作だけで距離の小さいものを先に処理できる。重みの種類が増える設定では、この二段階に収まらないので同じやり方では並ばない。
 
 ## 問題固有の要素
 
-2×2 のパンチ領域を現在位置に隣接させて選べば、一回のパンチで 5×5 近傍の四隅を除く範囲へ移れる。
-
-別の問題へ持ち帰る視点: 局所的な破壊操作では、操作領域そのものより「現在地から一操作後に到達できる位置集合」を列挙すると状態を減らせる。
+パンチは隣の壁一枚を消す操作ではない。隣のマスを入口にして、壊した区画の中を無料で歩ける。現在地を含む区画に限定すると、行か列の差が 2 の移動を取り逃す。
 
 ## 正当性
 
-一回のパンチで到達できる範囲への重み1辺は、その場でパンチを使えば実現できる。逆に実操作では、選んだ2×2領域を初めて使う直前までパンチを遅らせられる。その領域を抜けるまでの移動は、パンチ地点から重み1辺でまとめて表せ、元から通路の移動は重み0辺で表せる。既に壊した壁の上を歩く区間も同じ一回のパンチ辺に含められるため、どの実操作列も同数以下の重みを持つgraph walkへ写る。従ってgraph最短距離と最小パンチ数が一致し、0-1 BFSが答えを返す。
+グラフの無料の辺は元から道のマスへの歩行、有料の辺は現在地を含むか隣接する区画を一回壊して内部を歩く操作で実現できる。オフセットが条件内なら、現在地と行き先の距離が 2 の軸が高々一つなので、その軸に沿って手前一マスから行き先までを含む区画を選べる。隣接する入口も行き先も街の中にあり、必要なら残りの軸の一行または一列を街の内側から足せる。逆に、実際の経路を出発点からたどり、元から道のマスには無料で進む。次が塀なら、それを壊した実際のパンチの区画を一つ選び、その区画に経路が最後に入っているマスまで有料の辺で飛ぶ。以後その区画は選ばれないので、この変換で実際のパンチ数を超えない。両方向に移せるため最小パンチ数と最短距離が一致し、01-BFS がその距離を求める。
 
 ## 実装上の注意
 
-- パンチ候補は縦横差がともに 2 以下の範囲から四隅を除き、各候補について盤外かだけを確認する。
-- 徒歩の重み 0 辺は到着先が通路の場合だけ張り、パンチの重み 1 辺では元の壁判定を条件にしない。
+有料の移動先は元から道かどうかを問わない。一方、無料の移動先は地図を見て道だけに許す。deque には投入時の距離を添え、後でより短く更新されていたら古い要素を無視する。
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int h, w;
+    cin >> h >> w;
+    vector<string> grid(h);
+    for (auto& row : grid) cin >> row;
+    vector<int> dist(h * w, 1'000'000'000);
+    deque<pair<int, int>> q;
+    dist[0] = 0;
+    q.emplace_front(0, 0);
+    while (!q.empty()) {
+        auto [v, d] = q.front();
+        q.pop_front();
+        if (d != dist[v]) continue;
+        for (int dr = -2; dr <= 2; ++dr) {
+            for (int dc = -2; dc <= 2; ++dc) {
+                if ((dr == 0 && dc == 0) || (abs(dr) == 2 && abs(dc) == 2)) continue;
+                int r = v / w + dr, c = v % w + dc;
+                if (r < 0 || r >= h || c < 0 || c >= w) continue;
+                int cost = !(abs(dr) + abs(dc) == 1 && grid[r][c] == '.');
+                int u = r * w + c;
+                if (d + cost >= dist[u]) continue;
+                dist[u] = d + cost;
+                if (cost == 0) q.emplace_front(u, dist[u]);
+                else q.emplace_back(u, dist[u]);
+            }
+        }
+    }
+    cout << dist.back() << '\n';
+}
+```
 
 ## 復習の核
 
-- 破壊状態が指数的に見えたら、破壊を必要になる瞬間まで延期できるかを検討し、位置だけの状態へ戻せないか考える。
-- パンチ範囲の図を単に暗記せず、現在地に隣接する各 2×2 領域から到達可能な相対位置の和集合として復元する。
+移動によって地図が変わる問題でも、変更範囲内の最後の訪問へショートカットできれば、変更履歴を捨てられることがある。小さい領域の破壊を一つの移動にまとめるときは、現在地と領域の位置関係を図にして到達範囲を確認する。
 
 ## 計算量と制約
 
 ### 時間
 
-H×W、定数個の0/1隣接transition。01-BFS O(HW)。
+各マスから定数本の辺を調べる 01-BFS なので $$O(HW)$$。
 
 ### 空間
 
-盤面、dist、deque O(HW)。
+地図・距離・deque に $$O(HW)$$。
 
 ### 制約との対応
 
-公式制約の確認範囲: Time limit: 2 sec; Memory limit: 1024 MiB; Constraints: 2 \leq H,W \leq 500; H and W are integers.; S_{i,j} is . or #.; S_{1,1} and S_{H,W} are ..
+$$H,W\le500$$。頂点は最大 25 万個で、辺は地図からその場で作れる。
 
 ## 出典
 
