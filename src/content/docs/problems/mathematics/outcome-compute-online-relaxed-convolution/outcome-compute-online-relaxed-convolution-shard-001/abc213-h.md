@@ -1,7 +1,9 @@
 ---
 title: "ABC213-H — Stroll"
 draft: true
-authoringUnit: {"problemId":"abc213-h","docPath":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-polynomial-convolution","unit-recursive-divide-and-conquer"],"excludedTopics":["Relaxed・online convolutionの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-relaxed-convolution","tag-recursive-divide-and-conquer"],"sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"長さ 0 の唯一の散歩を初期値とする。正の長さの散歩は最後の道を外すことで短い散歩と最後の道に一意に分かれ、遷移式はそれを過不足なく数える。遷移の長さを $$s<t$$ とすると、区間の分割で初めて $$s$$ が左、$$t$$ が右に入る箇所でちょうど一度その寄与が加算される。同じ直接計算区間に入った場合も、その区間の昇順処理で一度だけ加算される。各加算で使う出発値にはより短い散歩からの寄与がすでに入り、後から長い側からの寄与が入ることはない。よって終点の値が正しい。","sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23, AtCoder Library (864245a)","input":"3 2 2\n1 2\n1 0\n1 3\n2 0","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 -I/path/to/ac-library main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","expectedResult":"5","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc213-h","docPath":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-polynomial-convolution","unit-recursive-divide-and-conquer"],"excludedTopics":["Relaxed・online convolutionの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-relaxed-convolution","tag-recursive-divide-and-conquer"],"sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"長さ 0 の唯一の散歩を初期値とする。正の長さの散歩は最後の道を外すことで短い散歩と最後の道に一意に分かれ、遷移式はそれを過不足なく数える。遷移の長さを $$s<t$$ とすると、区間の分割で初めて $$s$$ が左、$$t$$ が右に入る箇所でちょうど一度その寄与が加算される。同じ直接計算区間に入った場合も、その区間の昇順処理で一度だけ加算される。各加算で使う出発値にはより短い散歩からの寄与がすでに入り、後から長い側からの寄与が入ることはない。よって終点の値が正しい。","sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23, AtCoder Library (864245a)","input":"3 2 2\n1 2\n1 0\n1 3\n2 0","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 -I/path/to/ac-library main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","expectedResult":"5","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -15,11 +17,19 @@ authoringUnit: {"problemId":"abc213-h","docPath":"src/content/docs/problems/math
 - [NTT・FFTで畳み込みと相互相関を求める](src/content/docs/learn/combinatorics-algebra/polynomial-convolution.md) — 係数積和を多項式積へ写し、NTT・FFTで畳み込みや反転した列との相互相関を高速に求める。
 - [再帰分割・分割統治](src/content/docs/learn/modeling/recursive-divide-and-conquer.md) — pivot・bit・時刻区間・積木で部分問題へ再帰分割し、部分結果を重複なく合成する。その発動条件と正当化原理を比較可能な独立教材として学ぶ。
 
-## 考察
+## 問題の要約
+
+<!-- explanation:summary -->
+
+各地点対について、長さごとに双方向の道路が何本あるかが与えられる。地点 1 から出発し、合計距離ちょうど $$T$$ で地点 1 に戻る散歩を数える。通った道の順序も、同じ長さのどの道を選んだかも区別する。距離は全て正で、地点・地点対はそれぞれ最大 10、$$T\le4\times10^4$$。 答えは $$998244353$$ で割った余り。
+
+<!-- /explanation:summary -->
+
+## 解法の考察
+
+<!-- explanation:reasoning -->
 
 同じ道路の組では、散歩の長さの差だけで増える経路数が決まる。これは畳み込みの形だ。ただし DP の列全体はまだ分からない。そこで、**値が確定した区間から、その右隣への遷移だけ**をまとめて計算する。
-
-地点 1 から出発して地点 1 に戻る長さちょうど $$T$$ の散歩を数える。各地点対には同じ長さの道が複数あり、どの道を選ぶかも区別する。道を何度通ってもよいが、どの道の長さも正である。
 
 ### 最後に通った道を切り離す
 
@@ -39,25 +49,41 @@ $$D_v(t)$$ を、地点 1 から長さ $$t$$ で地点 $$v$$ に着く散歩の�
 
 一般の区間では出発長さ $$s$$ を $$s-l$$ にずらす。道の長さの添字はずらさない。畳み込みの係数 $$t-l$$ が、到着長さ $$t$$ への寄与だ。左右を分けられないほど短くなったら、長さを昇順に進めて直接掛け足す。
 
-## 典型の発動条件
+<!-- /explanation:reasoning -->
 
-### 畳み込みの入力がまだ分からないときは、確定済みの区間を使う
-
-遷移の重みが添字の差だけで決まるなら、まとめて計算する形は畳み込みになる。普通の畳み込みは両方の列がそろっている前提だが、DP で片方が答え自身なら、出発側がすでに確定した区間まで絞る必要がある。分割統治では各遷移を「始点と終点が初めて左右に分かれる区間」に割り当てれば、左を先に確定させながら各遷移を一度ずつ処理できる。
-
-### 畳み込みの不要な係数を DP に戻さない
-
-切り出しで添字をずらした場合、係数の意味もずれる。処理したい到着位置だけを明示してから、使う係数の範囲を求める。小区間での直接計算も同じ出発・到着の割当てで行えば、FFT 系の定数倍を避けつつ重複は増えない。
-
-## 問題固有の要素
+<!-- explanation:problemSpecificElements -->
 
 道の本数は「最後にどの道を選んだか」の選択肢の数なので、到達経路の本数に掛ける。同じ地点対は双方向だが、出発地点の DP 列は異なる。したがって同じ道路数の列を使って、両方向の寄与を別々に計算する。
 
-## 正当性
+<!-- /explanation:problemSpecificElements -->
+
+<!-- explanation:correctness -->
 
 長さ 0 の唯一の散歩を初期値とする。正の長さの散歩は最後の道を外すことで短い散歩と最後の道に一意に分かれ、遷移式はそれを過不足なく数える。遷移の長さを $$s<t$$ とすると、区間の分割で初めて $$s$$ が左、$$t$$ が右に入る箇所でちょうど一度その寄与が加算される。同じ直接計算区間に入った場合も、その区間の昇順処理で一度だけ加算される。各加算で使う出発値にはより短い散歩からの寄与がすでに入り、後から長い側からの寄与が入ることはない。よって終点の値が正しい。
 
-## 実装上の注意
+<!-- /explanation:correctness -->
+
+<!-- explanation:time -->
+
+幅 $$L$$ の区間では、各道路の組につき $$O(L\log L)$$。同じ深さの区間幅の合計は高々 $$T+1$$ なので、全体は $$O((M+N)(T+1)+M(T+1)\log^2(T+1))$$。
+
+<!-- /explanation:time -->
+
+<!-- explanation:space -->
+
+道路数と DP に $$O((M+N)(T+1))$$。一時的な畳み込み配列は一方向ずつ解放して再帰するのでこの範囲に収まる。
+
+<!-- /explanation:space -->
+
+<!-- explanation:constraintConsistency -->
+
+地点および道路の組はそれぞれ最大 10、距離は $$T\le 4\times10^4$$。距離の全ペアを列挙する $$O(MT^2)$$ ではなく、距離軸を準線形の畳み込みで処理する。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
 
 AtCoder Library の `convolution` と `modint998244353` を使う。道の列の添字 0 は 0 のままにして、長さ 0 の遷移を作らない。配列に長さ T を含めるため、最初の区間は [0,T+1)。
 
@@ -124,23 +150,27 @@ int main() {
 }
 ```
 
-## 復習の核
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 畳み込みの入力がまだ分からないときは、確定済みの区間を使う
+
+遷移の重みが添字の差だけで決まるなら、まとめて計算する形は畳み込みになる。普通の畳み込みは両方の列がそろっている前提だが、DP で片方が答え自身なら、出発側がすでに確定した区間まで絞る必要がある。分割統治では各遷移を「始点と終点が初めて左右に分かれる区間」に割り当てれば、左を先に確定させながら各遷移を一度ずつ処理できる。
+
+### 畳み込みの不要な係数を DP に戻さない
+
+切り出しで添字をずらした場合、係数の意味もずれる。処理したい到着位置だけを明示してから、使う係数の範囲を求める。小区間での直接計算も同じ出発・到着の割当てで行えば、FFT 系の定数倍を避けつつ重複は増えない。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
 
 漸化式に「過去の値 × 添字差だけで決まる係数」が現れたら、畳み込みを候補にする。DP が畳み込み自身に依存するときは、どのペアをいつ一度だけ足すかと、出発値がその時点で確定しているかをセットで確認する。
 
-## 計算量と制約
-
-### 時間
-
-幅 $$L$$ の区間では、各道路の組につき $$O(L\log L)$$。同じ深さの区間幅の合計は高々 $$T+1$$ なので、全体は $$O((M+N)(T+1)+M(T+1)\log^2(T+1))$$。
-
-### 空間
-
-道路数と DP に $$O((M+N)(T+1))$$。一時的な畳み込み配列は一方向ずつ解放して再帰するのでこの範囲に収まる。
-
-### 制約との対応
-
-地点および道路の組はそれぞれ最大 10、距離は $$T\le 4\times10^4$$。距離の全ペアを列挙する $$O(MT^2)$$ ではなく、距離軸を準線形の畳み込みで処理する。
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 

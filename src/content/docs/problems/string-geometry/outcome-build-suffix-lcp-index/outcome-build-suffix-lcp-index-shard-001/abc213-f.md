@@ -1,7 +1,9 @@
 ---
 title: "ABC213-F — Common Prefixes"
 draft: true
-authoringUnit: {"problemId":"abc213-f","docPath":"src/content/docs/problems/string-geometry/outcome-build-suffix-lcp-index/outcome-build-suffix-lcp-index-shard-001/abc213-f.md","learningOutcomeIds":["outcome-build-suffix-lcp-index"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-monotone-stack-queue"],"excludedTopics":["rolling hashによる一致比較と回文半径。"],"tagIds":["tag-suffix-lcp-index","tag-monotone-stack-queue"],"sourceRevisionIds":["source-abc213-editorial-2391-534c84f6432876508004b5c292c65c02485f600cd78973b126d80cdd50be2a0d","source-abc213-f-problem-db1b92140a905bd0d6d2a457fed88756303e0d045ee8df1a5f163cd555443a82"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"辞書順で二接尾辞が長さ $$d$$ の接頭辞を共有することと、それらの間の全隣接ペアが共有することは同値である。したがって全ペアの LCP は隣接区間の最小値に一致する。片方向の走査では、スタックが現在の右端で終わる各区間の最小値を個数ごとに表し、変数がそれらの総和を持つ。新しい値を追加すると既存区間の最小値はその値との最小になり、新しい長さ 1 の区間も加わるので、併合でこの不変条件を保つ。左右の走査は自己比較以外の相手を一度ずつ受け持ち、自己比較は初期値として数える。","sourceRevisionIds":["source-abc213-editorial-2391-534c84f6432876508004b5c292c65c02485f600cd78973b126d80cdd50be2a0d","source-abc213-f-problem-db1b92140a905bd0d6d2a457fed88756303e0d045ee8df1a5f163cd555443a82"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-build-suffix-lcp-index"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23, AtCoder Library (864245a)","input":"3\nabb","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 -I/path/to/ac-library main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/string-geometry/outcome-build-suffix-lcp-index/outcome-build-suffix-lcp-index-shard-001/abc213-f.md","expectedResult":"3\n3\n2","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc213-f","docPath":"src/content/docs/problems/string-geometry/outcome-build-suffix-lcp-index/outcome-build-suffix-lcp-index-shard-001/abc213-f.md","learningOutcomeIds":["outcome-build-suffix-lcp-index"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-monotone-stack-queue"],"excludedTopics":["rolling hashによる一致比較と回文半径。"],"tagIds":["tag-suffix-lcp-index","tag-monotone-stack-queue"],"sourceRevisionIds":["source-abc213-editorial-2391-534c84f6432876508004b5c292c65c02485f600cd78973b126d80cdd50be2a0d","source-abc213-f-problem-db1b92140a905bd0d6d2a457fed88756303e0d045ee8df1a5f163cd555443a82"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"辞書順で二接尾辞が長さ $$d$$ の接頭辞を共有することと、それらの間の全隣接ペアが共有することは同値である。したがって全ペアの LCP は隣接区間の最小値に一致する。片方向の走査では、スタックが現在の右端で終わる各区間の最小値を個数ごとに表し、変数がそれらの総和を持つ。新しい値を追加すると既存区間の最小値はその値との最小になり、新しい長さ 1 の区間も加わるので、併合でこの不変条件を保つ。左右の走査は自己比較以外の相手を一度ずつ受け持ち、自己比較は初期値として数える。","sourceRevisionIds":["source-abc213-editorial-2391-534c84f6432876508004b5c292c65c02485f600cd78973b126d80cdd50be2a0d","source-abc213-f-problem-db1b92140a905bd0d6d2a457fed88756303e0d045ee8df1a5f163cd555443a82"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-build-suffix-lcp-index"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23, AtCoder Library (864245a)","input":"3\nabb","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 -I/path/to/ac-library main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/string-geometry/outcome-build-suffix-lcp-index/outcome-build-suffix-lcp-index-shard-001/abc213-f.md","expectedResult":"3\n3\n2","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -18,11 +20,19 @@ authoringUnit: {"problemId":"abc213-f","docPath":"src/content/docs/problems/stri
 
 - rolling hashによる一致比較と回文半径。
 
-## 考察
+## 問題の要約
+
+<!-- explanation:summary -->
+
+長さ $$N$$ の英小文字列について、各開始位置から末尾までを接尾辞とする。各接尾辞を固定し、全接尾辞との最長共通接頭辞の長さを足した値を答える。自分自身も比較相手に含む。$$N\le10^6$$。
+
+<!-- /explanation:summary -->
+
+## 解法の考察
+
+<!-- explanation:reasoning -->
 
 すべての接尾辞を辞書順に並べると、二つの接尾辞の共通接頭辞長は、間にある隣接 LCP の最小値になる。そこで全ペアの文字列比較を、左右への「区間最小値の総和」に置き換える。
-
-長さ $$N$$ の文字列の各位置について、そこから始まる接尾辞と全接尾辞の LCP（最長共通接頭辞の長さ）の和を求める。自分自身との LCP も含める。
 
 ### 辞書順では、同じ接頭辞を持つ文字列が固まる
 
@@ -38,25 +48,41 @@ authoringUnit: {"problemId":"abc213-f","docPath":"src/content/docs/problems/stri
 
 右側からの寄与は辞書順の逆向きに同じ処理で求められる。両方向の和を元の開始位置に加え、最後に自分との LCP を足す。
 
-## 典型の発動条件
+<!-- /explanation:reasoning -->
 
-### 辞書順で共通接頭辞の判定を区間最小値にする
-
-対象が同じ文字列の接尾辞なら、Suffix Array と隣接 LCP の構築を使い回せる。任意の二接尾辞の LCP を少数回聞かれるなら区間最小値クエリが候補だが、全ペアの和では答える回数が二乗のまま。今回は区間を一つずつ取り出さず、右端が動いたときに変化する寄与をまとめる。
-
-### 単調スタックで区間最小値を一括更新する
-
-区間の端を一つ動かすと、追加要素より大きい最小値だけが同じ値へ変わる。区間を包含順に並べれば、更新されるのはスタックの末尾に連なる組だけ。和を持つときは取り除いた組の「値 × 個数」を引き、併合した組の分を足す。区間最小値に限らず、単調性で連続した一群を一つに置き換えられるかが目印になる。
-
-## 問題固有の要素
+<!-- explanation:problemSpecificElements -->
 
 自己比較だけは隣接 LCP の区間が空になるので、元の接尾辞の長さを別に足す。辞書順位置と文字列内の開始位置は異なり、答えを保存する添字には Suffix Array の値を使う。
 
-## 正当性
+<!-- /explanation:problemSpecificElements -->
+
+<!-- explanation:correctness -->
 
 辞書順で二接尾辞が長さ $$d$$ の接頭辞を共有することと、それらの間の全隣接ペアが共有することは同値である。したがって全ペアの LCP は隣接区間の最小値に一致する。片方向の走査では、スタックが現在の右端で終わる各区間の最小値を個数ごとに表し、変数がそれらの総和を持つ。新しい値を追加すると既存区間の最小値はその値との最小になり、新しい長さ 1 の区間も加わるので、併合でこの不変条件を保つ。左右の走査は自己比較以外の相手を一度ずつ受け持ち、自己比較は初期値として数える。
 
-## 実装上の注意
+<!-- /explanation:correctness -->
+
+<!-- explanation:time -->
+
+固定アルファベットでの SA-IS と隣接 LCP の構築に $$O(N)$$、両方向の走査も各組を一度ずつ追加・削除するので $$O(N)$$。出力込みで $$O(N)$$。
+
+<!-- /explanation:time -->
+
+<!-- explanation:space -->
+
+接尾辞配列・隣接 LCP 配列・スタック・答えを保持して $$O(N)$$。
+
+<!-- /explanation:space -->
+
+<!-- explanation:constraintConsistency -->
+
+$$N\le 10^6$$ のため接尾辞を文字列としてコピーしない。文字が全て同じ場合、最長接尾辞の答えは $$N(N+1)/2$$ となるので 32 ビットでは足りない。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
 
 AtCoder Library の `suffix_array` と `lcp_array` を使う。LCP 配列の要素数は N−1 で、N=1 ならどちらの走査にも入らない。答えと積は 64 ビット整数にする。スタックは同じ値も併合する。
 
@@ -98,23 +124,27 @@ int main() {
 }
 ```
 
-## 復習の核
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 辞書順で共通接頭辞の判定を区間最小値にする
+
+対象が同じ文字列の接尾辞なら、Suffix Array と隣接 LCP の構築を使い回せる。任意の二接尾辞の LCP を少数回聞かれるなら区間最小値クエリが候補だが、全ペアの和では答える回数が二乗のまま。今回は区間を一つずつ取り出さず、右端が動いたときに変化する寄与をまとめる。
+
+### 単調スタックで区間最小値を一括更新する
+
+区間の端を一つ動かすと、追加要素より大きい最小値だけが同じ値へ変わる。区間を包含順に並べれば、更新されるのはスタックの末尾に連なる組だけ。和を持つときは取り除いた組の「値 × 個数」を引き、併合した組の分を足す。区間最小値に限らず、単調性で連続した一群を一つに置き換えられるかが目印になる。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
 
 辞書順で接頭辞が作る連続区間を思い出す。さらに、全ペアの区間量が欲しいときは、単発のクエリを高速化する前に「一端を動かすと、どのペアの寄与が同時に変わるか」を考える。
 
-## 計算量と制約
-
-### 時間
-
-固定アルファベットでの SA-IS と隣接 LCP の構築に $$O(N)$$、両方向の走査も各組を一度ずつ追加・削除するので $$O(N)$$。出力込みで $$O(N)$$。
-
-### 空間
-
-接尾辞配列・隣接 LCP 配列・スタック・答えを保持して $$O(N)$$。
-
-### 制約との対応
-
-$$N\le 10^6$$ のため接尾辞を文字列としてコピーしない。文字が全て同じ場合、最長接尾辞の答えは $$N(N+1)/2$$ となるので 32 ビットでは足りない。
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 

@@ -1,7 +1,9 @@
 ---
 title: "ABC213-G — Connectivity 2"
 draft: true
-authoringUnit: {"problemId":"abc213-g","docPath":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-subset-state","unit-generating-functions"],"excludedTopics":["label付き連結成分分解・exponential formulaの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-labeled-component-decomposition","tag-subset-bitmask-dp"],"sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":2,"claims":[{"key":"correctness","text":"頂点 1 を含む集合 $$S$$ 内で辺を選んだどの結果にも、1 が属する成分 $$U$$ が一意にある。成分内は連結、成分外は任意、両者をまたぐ辺は全て不採用である。この三条件を満たす選択は逆にすべて成分 $$U$$ を与え、個数は積 $$C(U)A(S\\setminus U)$$ になる。真部分集合の項を自由な選択総数から除けば、成分が $$S$$ 全体である結果だけが残る。同じ分解を全頂点で行い、$$k$$ を含む成分について足せば、1 と $$k$$ が連結な結果に過不足がない。","sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"3 2\n1 2\n2 3","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","expectedResult":"2\n1","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc213-g","docPath":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-dp-subset-state","unit-generating-functions"],"excludedTopics":["label付き連結成分分解・exponential formulaの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-labeled-component-decomposition","tag-subset-bitmask-dp"],"sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":3,"claims":[{"key":"correctness","text":"頂点 1 を含む集合 $$S$$ 内で辺を選んだどの結果にも、1 が属する成分 $$U$$ が一意にある。成分内は連結、成分外は任意、両者をまたぐ辺は全て不採用である。この三条件を満たす選択は逆にすべて成分 $$U$$ を与え、個数は積 $$C(U)A(S\\setminus U)$$ になる。真部分集合の項を自由な選択総数から除けば、成分が $$S$$ 全体である結果だけが残る。同じ分解を全頂点で行い、$$k$$ を含む成分について足せば、1 と $$k$$ が連結な結果に過不足がない。","sourceRevisionIds":["source-abc213-editorial-2392-a77f364b1e7b177ec3f179dad0c14139860b6d91d40d6a428c5e19b73c58347f","source-abc213-g-problem-a41d6e24a828cd97f8c0228d9c72e22bc66ef598cc2ab9f59f3781e016a642d2"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-count-labeled-structures-by-components"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23","input":"3 2\n1 2\n2 3","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-count-labeled-structures-by-components/outcome-count-labeled-structures-by-components-shard-001/abc213-g.md","expectedResult":"2\n1","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -15,11 +17,19 @@ authoringUnit: {"problemId":"abc213-g","docPath":"src/content/docs/problems/math
 - [部分集合・bitmask状態DP](src/content/docs/learn/dynamic-programming/dp-subset-state.md) — DPの最小十分状態で得た考え方と実装を再利用し、部分集合・bitmask状態DPの発動条件・正当化・境界を重複なく学ぶ。
 - [組合せを生成関数へ符号化する](src/content/docs/learn/combinatorics-algebra/generating-functions.md) — 高速畳み込みを前提にせず、係数の意味を定義して和・積・sequence・set・cycleが表す組合せ構造を欲しい係数へ翻訳する。
 
-## 考察
+## 問題の要約
+
+<!-- explanation:summary -->
+
+$$N\le17$$ 頂点の単純無向グラフで、元の辺を一本ずつ残すか消すか選ぶ。各 $$k=2,\ldots,N$$ について、頂点 1 から $$k$$ へ到達できるような辺の選び方を数える。 答えは $$998244353$$ で割った余り。
+
+<!-- /explanation:summary -->
+
+## 解法の考察
+
+<!-- explanation:reasoning -->
 
 辺を残すかどうかではなく、**頂点 1 の連結成分に誰が入るか**で分類する。成分が決まれば、その外側は自由に辺を選べる。この「外側は自由」を使うと、連結な選び方だけを全体から引き算で取り出せる。
-
-$$N\le17$$ の単純無向グラフがある。元の辺の部分集合を選んで得られるグラフのうち、頂点 1 と各頂点 $$k$$ が連結になるものをそれぞれ数える。答えは $$998244353$$ を法とする。
 
 ### 小さいのは辺数ではなく頂点数
 
@@ -39,25 +49,41 @@ $$
 
 実装では 1 のビットを固定し、残りのビットについてマスクを昇順に処理する。真部分集合のマスクは元のマスクより小さい。最後に各集合の寄与を、その集合に入っている 1 以外の頂点すべてへ加える。
 
-## 典型の発動条件
+<!-- /explanation:reasoning -->
 
-### 根の成分で分解すると、非連結を重複なく引ける
-
-「ある切断をまたぐ辺がない」だけで非連結を数えると、一つのグラフに複数の切り方があり、重複する。根を固定し、根から到達できる集合を分類キーにすると、各グラフが一か所だけに入る。部分の選択が独立かどうかは、境界の辺が全て不採用に固定されることから確認できる。
-
-### 部分集合の内側も列挙する
-
-各頂点が「外側の集合にいない」「外側だけにいる」「内側にもいる」の三択を取ると考えると、集合とその部分集合の全ペアは $$3^n$$ 個。根のビットを固定できる本問では、三択が必要なのは $$N-1$$ 頂点だけになる。二つの集合が自由なら $$4^n$$ なので、包含制約を使って列挙することが重要。
-
-## 問題固有の要素
+<!-- explanation:problemSpecificElements -->
 
 全ての問いが同じ頂点 1 を共有する。そのため、頂点ごとに連結性を数え直す必要はなく、1 の成分を一つ決めた時点で、その成分に含まれる相手全てへ同じ寄与を足せる。
 
-## 正当性
+<!-- /explanation:problemSpecificElements -->
+
+<!-- explanation:correctness -->
 
 頂点 1 を含む集合 $$S$$ 内で辺を選んだどの結果にも、1 が属する成分 $$U$$ が一意にある。成分内は連結、成分外は任意、両者をまたぐ辺は全て不採用である。この三条件を満たす選択は逆にすべて成分 $$U$$ を与え、個数は積 $$C(U)A(S\setminus U)$$ になる。真部分集合の項を自由な選択総数から除けば、成分が $$S$$ 全体である結果だけが残る。同じ分解を全頂点で行い、$$k$$ を含む成分について足せば、1 と $$k$$ が連結な結果に過不足がない。
 
-## 実装上の注意
+<!-- /explanation:correctness -->
+
+<!-- explanation:time -->
+
+内部辺数の前計算は $$O(2^N+M)$$。根以外の部分マスク列挙に $$O(3^{N-1})$$、最後の配布に $$O(N2^{N-1})$$。
+
+<!-- /explanation:time -->
+
+<!-- explanation:space -->
+
+内部辺数・自由選択数・根を含む集合の DP を保持して $$O(2^N)$$。
+
+<!-- /explanation:space -->
+
+<!-- explanation:constraintConsistency -->
+
+$$N=17$$ でも根を除いた全包含ペアは $$3^{16}=43\,046\,721$$ 個。辺の採否を直接列挙するのとは異なり、頂点数の上限を使っている。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
 
 内部辺数は集合から頂点を一つ外し、その頂点と残りの集合を結ぶ辺の数だけ増やして求める。部分マスク 0 は「根だけの成分」を表すため除外しない。全体が根だけの場合は引く項がなく、連結な選択数は 1。
 
@@ -108,23 +134,27 @@ int main() {
 }
 ```
 
-## 復習の核
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 根の成分で分解すると、非連結を重複なく引ける
+
+「ある切断をまたぐ辺がない」だけで非連結を数えると、一つのグラフに複数の切り方があり、重複する。根を固定し、根から到達できる集合を分類キーにすると、各グラフが一か所だけに入る。部分の選択が独立かどうかは、境界の辺が全て不採用に固定されることから確認できる。
+
+### 部分集合の内側も列挙する
+
+各頂点が「外側の集合にいない」「外側だけにいる」「内側にもいる」の三択を取ると考えると、集合とその部分集合の全ペアは $$3^n$$ 個。根のビットを固定できる本問では、三択が必要なのは $$N-1$$ 頂点だけになる。二つの集合が自由なら $$4^n$$ なので、包含制約を使って列挙することが重要。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
 
 非連結を引くとき、正規の分解がなければ部分集合による分類は重複する。到達集合や最小番号を持つ成分など、どの結果からも一意に決まる要素を先に固定できるか考える。
 
-## 計算量と制約
-
-### 時間
-
-内部辺数の前計算は $$O(2^N+M)$$。根以外の部分マスク列挙に $$O(3^{N-1})$$、最後の配布に $$O(N2^{N-1})$$。
-
-### 空間
-
-内部辺数・自由選択数・根を含む集合の DP を保持して $$O(2^N)$$。
-
-### 制約との対応
-
-$$N=17$$ でも根を除いた全包含ペアは $$3^{16}=43\,046\,721$$ 個。辺の採否を直接列挙するのとは異なり、頂点数の上限を使っている。
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 
