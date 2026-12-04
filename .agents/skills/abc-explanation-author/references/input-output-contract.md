@@ -33,10 +33,7 @@ taskに属し、別Problemのsourceで代用しない。公式解説indexは個�
 
 正本は`src/lib/domain/schema-parts/authoring-unit.ts`の`ProblemAuthoringUnitSchema`である。skill内に別schemaを複製しない。テンプレートは執筆の骨組みであり、空欄のまま完成出力へ渡さない。
 
-full解説は、着想、必要な状態・保持する量、初期化・遷移・操作順・答えの取り出し方を含む具体的な手順、典型、問題固有要素、復習助言、証明、境界、全体の時間・空間計算量、制約整合、実装注意を含む。状態と手順は既存の`sections.reasoning`や`sections.implementationNotes`内で説明し、新しい管理欄に分離しない。境界は証明・制約整合・実装注意へ必要な箇所で組み込む。旧similar/supplementはprimary
-Problem、差分の導出と実装影響、学ぶべき要素、復習助言を説明する。共通の証明・計算量を対象問題の記号・制約へ対応付け、primaryの該当箇所へ結び付ける。主解法・証明着眼点・漸近計算量自体が変わるなら、互換判定でもfullへ戻す。
-
-新規執筆・再執筆の完成unitは`kind: full`、`primaryProblemId: null`、`differenceSummary: null`とする。`sections`にはfullの必須節を執筆し、他問の参照だけで手順・証明・計算量を省かない。旧短縮形式の互換要件は、新規原稿を短縮するための選択肢ではない。
+新規執筆・再執筆の完成unitは `kind: full`、`primaryProblemId: null`、`differenceSummary: null`。公開本文は[指定の執筆方針](writing-policy.md)で先に書き、収録に必要な値を `sections` へ対応付ける。四つの標準パートの起点となる要約は `sections.summary` に渡す。既存の必須フィールドは検証と読み込みの契約であり、独立した見出しや長い説明を要求するものではない。旧短縮形式のフィールドは既存原稿の読み込みにだけ使う。
 
 全種類でsource-backed
 Claimを同じ文書へ置く。`examples`と`exercises`は必要な場合だけ要素を持ち、不要なら`[]`とする。独立した例題・演習・Assessment・Answerを毎問設けない。置いた場合は従来の型・学習成果・再現性を確認する。実行コードは環境・入力・手順・期待結果・execution
@@ -50,4 +47,4 @@ claimへ対応し、対象taskと用途許可を満たす。Claimはverified、�
 
 `prepareExplanationAuthoring`の`authoring_required`は、執筆前に読む`writingPolicyPath`と形式ごとの`templatePath`を返す。両方を読んでから内容を執筆し、完成unitを`renderProblemAuthoringDocument`でMarkdownへ変換する。準備関数・生成器は説明内容を自動で執筆しない。入力不足の`blocked`では両pathは`null`である。
 
-空の必須節・計算量、本文のない小見出しはfieldと理由を持つ診断で保留する。自動検証は構造的な不足を検出するものであり、論証・状態の十分性・計算量の正しさは`review-policy.md`に従ってCodexが確認する。
+空の必須フィールド、本文のない小見出しはfieldと理由を持つ診断で保留する。自動検証は構造的な不足を検出するものであり、論証・状態の十分性・計算量の正しさは`review-policy.md`に従ってCodexが確認する。

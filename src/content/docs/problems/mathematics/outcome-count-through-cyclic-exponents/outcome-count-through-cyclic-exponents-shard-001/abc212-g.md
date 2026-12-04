@@ -1,7 +1,9 @@
 ---
 title: "ABC212-G — Power Pair"
 draft: true
-authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/mathematics/outcome-count-through-cyclic-exponents/outcome-count-through-cyclic-exponents-shard-001/abc212-g.md","learningOutcomeIds":["outcome-count-through-cyclic-exponents"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-divisor-mobius-inversion","unit-gcd-structure","unit-multiplicative-order-periods","unit-prime-divisor"],"excludedTopics":["乗法的位数から最小周期だけを求める問題。"],"tagIds":["tag-cyclic-exponent-counting","tag-divisor-mobius-inversion","tag-gcd-structure","tag-prime-divisor-decomposition"],"sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":1,"claims":[{"key":"correctness","text":"非零剰余を原始根の指数aに写す。an≡bの可解条件はgcd(a,P−1)|bなので到達先数は(P−1)/g。gcdがgの指数数f(g)は、gの倍数である指数(P−1)/g個からgcdが真の倍数である分を除くことで得られる。よってΣf(g)(P−1)/gは全非零組を一度数え、最後の1が(0,0)を補う。","sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/mathematics/outcome-count-through-cyclic-exponents/outcome-count-through-cyclic-exponents-shard-001/abc212-g.md","learningOutcomeIds":["outcome-count-through-cyclic-exponents"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-divisor-mobius-inversion","unit-gcd-structure","unit-multiplicative-order-periods","unit-prime-divisor"],"excludedTopics":["乗法的位数から最小周期だけを求める問題。"],"tagIds":["tag-cyclic-exponent-counting","tag-divisor-mobius-inversion","tag-gcd-structure","tag-prime-divisor-decomposition"],"sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"非零剰余は原始根の指数と一対一に対応する。指数の歩幅 $$a$$ の周期は、$$L$$ が $$da$$ を割る最小の正の $$d$$、すなわち $$L/\\gcd(L,a)$$ である。周期が $$d$$ となる歩幅は、$$a=(L/d)b$$ かつ $$\\gcd(d,b)=1$$ を満たすものにちょうど対応するので $$\\varphi(d)$$ 個ある。周期内の到達先は全て相異なり、正の指数 $$1,\\ldots,d$$ だけで全て出現する。したがって非零の答えは約数ごとの重みの和になる。約数の素因数ごとの指数選択は独立で、互いに素な因子の間では重みも掛け合わせられるので、展開前の積を計算して同じ和を得る。あとは唯一のゼロの組を足す。","sourceRevisionIds":["source-abc212-editorial-2289-49aaac05cb6d52e864368fbc58b708e72c1fec51fdad952bf09ce972fe3c3e05","source-abc212-g-problem-f65fb746f6879413a4cd941249813537299f67580d7a2dabd97fb9216f17b9d5"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -21,70 +23,106 @@ authoringUnit: {"problemId":"abc212-g","docPath":"src/content/docs/problems/math
 
 - 乗法的位数から最小周期だけを求める問題。
 
-## 考察
+## 問題の要約
 
-x=0 なら正の整数 n に対して x^n=0 なので、寄与する組は (x,y)=(0,0) の 1 組だけである。残る非零剰余を乗法群として扱えばよい。
+<!-- explanation:summary -->
 
-P が素数なので非零剰余は位数 m=P-1 の巡回群をなす。原始根 r を取り x=r^a,y=r^b と書くと、ある n で x^n=y となる条件は an≡b (mod m) へ移る。
+素数 $$P$$ に対し、$$0\le x,y<P$$ の順序つきの組のうち、ある正整数 $$n$$ について $$x^n\equiv y\pmod{P}$$ となるものを数える。$$P\le10^{12}$$ なので全ての底を試すことはできない。 答えは $$998244353$$ で割った余り。
 
-採用する候補: 原始根の指数へ写し、g=gcd(m,a) ごとに指数 a の個数と到達可能な b の個数を約数上で集約する。
+<!-- /explanation:summary -->
 
-寄与は g=gcd(m,a) だけで決まり、g は m の約数に限られる。m<10^12 の約数数は高々 6720 なので、約数列挙と約数間の差し引きで制約内に収まる。
+## 解法の考察
 
-棄却する候補: a=1..m を全走査し、各 a について m/gcd(m,a) を答えへ加える。
+<!-- explanation:reasoning -->
 
-式自体は正しいが O(P) となり P≤10^12 に間に合わないため、同じ gcd を持つ a をまとめる必要がある。
+すべての底を試す代わりに、べきが何回で一周するかで底を分類する。同じ周期の底はまとめて数えられ、最後は素因数ごとの小さな和の積になる。
 
-an≡b (mod m) が n について解を持つのは gcd(m,a) が b を割るときに限る。したがって固定した a から到達できる b は m/gcd(m,a) 個であり、a の gcd ごとに寄与をまとめられる。
+### 何乗で着くかではなく、何種類に着くか
 
-m の約数を降順に処理し、f(g)=m/g−Σ_{h:g|h,h>g}f(h) により gcd(m,a)=g となる a の個数を求める。最後に (0,0) の寄与を含む 1+Σ_g f(g)(m/g) を mod 998244353 で計算する。
+例えば $$P=7,\ x=2$$ なら、正のべきは $$2,4,1,2,\dots$$ と巡る。到達先は 3 種類で、「その $$y$$ に到達する指数はいくつあるか」は関係ない。この一周の長さを $$x$$ の位数と呼ぶ。$$x=0$$ は別扱いで、組 $$(0,0)$$ 一つを加えればよい。
 
-## 典型の発動条件
+### 原始根の指数の上では、掛け算が足し算
 
-### 原始根による指数化
+$$L=P-1$$ とする。素数を法とする非零剰余には、べきを並べると全要素を一周できる数 $$g$$（原始根）が存在する。各 $$x$$ を $$x=g^a$$、$$0\le a<L$$ と置くと、べき乗の列は指数の円周上を $$a$$ ずつ進む列になる。$$g$$ の値や、入力値を指数に直す処理は不要だ。円周上の全ての出発幅 $$a$$ を数えるためだけに使う。
 
-発動条件: 素数法の非零剰余に積と冪が現れるとき。
+一周の長さが $$d$$ なら、$$d$$ は $$L$$ の約数で、歩幅は $$a=(L/d)b$$ と書ける。このとき、縮めた長さ $$d$$ の円周で歩幅 $$b$$ がきっかり一周を作る条件は $$\gcd(b,d)=1$$。例えば長さ 6 では歩幅 2 と 4 がともに長さ 3 の周期を作る。共通の 2 を除くと、長さ 3 に対する歩幅 1 と 2 だ。
 
-乗法群を Z/(P-1)Z の加法的な指数へ写す。
+よって位数 $$d$$ の $$x$$ は、$$0\le b<d$$ で $$d$$ と互いに素なものの個数、すなわちオイラーのトーシェント $$\varphi(d)$$ 個ある。$$d=1$$ では歩幅 0 だけで、$$\varphi(1)=1$$ と合う。一つの $$x$$ が $$d$$ 個の $$y$$ を作るため、残る式は $$1+\sum_{d\mid L}d\varphi(d)$$ だ。
 
-### 約数上の包除的集計
+### 約数を並べなくても総和を作れる
 
-発動条件: 値が gcd(P-1,a) のみに依存するとき。
+$$L$$ の素因数分解を $$L=\prod_i q_i^{e_i}$$ とすると、約数を選ぶことは、各素数の指数を独立に $$0$$ から $$e_i$$ の間で選ぶことと同じだ。さらに互いに素な数の間では $$\varphi$$ が乗法的なので、重み $$d\varphi(d)$$ 自体も各素数の重みの積になる。和の中の全組を展開する代わりに、先に素数ごとに足してから掛ければよい。
 
-倍数側の個数を大きい約数から差し引き、gcd が各約数に等しい個数を得る。
+$$
+1+\prod_i\left(1+\sum_{j=1}^{e_i}q_i^j(q_i^j-q_i^{j-1})\right).
+$$
 
-## 問題固有の要素
+ここで $$\varphi(q_i^j)$$ は、$$q_i^j$$ 個の剰余から $$q_i$$ の倍数を外した個数。例えば $$L=6$$ なら、素数 2 の因子は $$1+2\cdot1=3$$、3 の因子は $$1+3\cdot2=7$$。非零の組が $$21$$、ゼロの組も入れて $$22$$ になる。
 
-x=0 を非零剰余の巡回群から先に分離すると、残りを原始根の指数だけで統一できる。
+<!-- /explanation:reasoning -->
 
-別の問題へ持ち帰る視点: 演算が有限体の乗法に閉じる部分と例外値を分け、群構造へ写せる範囲を確認する。
+<!-- explanation:problemSpecificElements -->
 
-## 正当性
+底が 0 の場合は正の指数しか選べないので到達先は 0 だけ。底が非零の場合は到達先も非零になる。したがって、非零の巡回構造を壊さず最後に 1 を足せる。
 
-非零剰余を原始根の指数aに写す。an≡bの可解条件はgcd(a,P−1)|bなので到達先数は(P−1)/g。gcdがgの指数数f(g)は、gの倍数である指数(P−1)/g個からgcdが真の倍数である分を除くことで得られる。よってΣf(g)(P−1)/gは全非零組を一度数え、最後の1が(0,0)を補う。
+<!-- /explanation:problemSpecificElements -->
 
-## 実装上の注意
+<!-- explanation:correctness -->
 
-- m の全約数を列挙して大きい順に処理し、f(g) からは g の真の倍数に対応する既計算値だけを差し引く。最後に巡回群外の (0,0) を 1 組加える。
-- m/g と f(g) はそれぞれ 10^12 規模になり得るため、両因子を mod 998244353 へ落としてから 64-bit 整数で掛ける。
+非零剰余は原始根の指数と一対一に対応する。指数の歩幅 $$a$$ の周期は、$$L$$ が $$da$$ を割る最小の正の $$d$$、すなわち $$L/\gcd(L,a)$$ である。周期が $$d$$ となる歩幅は、$$a=(L/d)b$$ かつ $$\gcd(d,b)=1$$ を満たすものにちょうど対応するので $$\varphi(d)$$ 個ある。周期内の到達先は全て相異なり、正の指数 $$1,\ldots,d$$ だけで全て出現する。したがって非零の答えは約数ごとの重みの和になる。約数の素因数ごとの指数選択は独立で、互いに素な因子の間では重みも掛け合わせられるので、展開前の積を計算して同じ和を得る。あとは唯一のゼロの組を足す。
 
-## 復習の核
+<!-- /explanation:correctness -->
 
-- 固定した a に対する冪写像の像の大きさを gcd から再導出し、P=2 を含む小さい素数で (0,0) の 1 組と約数上の差し引きを全列挙結果に照合する。
+<!-- explanation:time -->
 
-## 計算量と制約
+$$P-1$$ の試し割りに $$O(\sqrt{P})$$。各素因数の指数にわたる和の計算に $$O(\log P)$$、全体は $$O(\sqrt P)$$。
 
-### 時間
+<!-- /explanation:time -->
 
-O(√P+D²)、D=τ(P−1)。約数間の倍数関係を全対比較する。
+<!-- explanation:space -->
 
-### 空間
+素因数を見つけた時点で局所和を掛けるため、追加領域は $$O(1)$$。
 
-O(D)。
+<!-- /explanation:space -->
 
-### 制約との対応
+<!-- explanation:constraintConsistency -->
 
-公式制約の確認範囲: Time limit: 2 sec; Memory limit: 1024 MiB; Constraints: 2 \leq P \leq 10^{12}; P is a prime number.
+$$P\le10^{12}$$ でも試し割りの範囲は最大 $$10^6$$。原始根の探索や約数の全列挙は行わない。
+
+<!-- /explanation:constraintConsistency -->
+
+## C++23 実装例
+
+<!-- explanation:implementationNotes -->
+
+$$q^j$$ と $$q^j-q^{j-1}$$ は剰余だけ更新する。両者をそのまま掛けると 64 ビットを超えうるが、法を取った値の積なら符号付き 64 ビットに収まる。$$P=2$$ では素因数がないので、空積 1 とゼロの組で答えは 2。
+
+[C++23 の実装例を開く][cpp-example]
+
+[cpp-example]: /examples/abc212-g.cpp
+
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 原始根で指数の加法に移す
+
+値の乗法に規則が見えないときでも、対象全体が巡回群なら一つの生成元の指数で表せる。離散対数を実際に求めるのは一般に重いが、本問のように全要素にわたる個数を数えるだけなら、指数全体との一対一対応だけで十分。合成数を法にした場合や逆元がない値を含む場合に、全体が同じように一周するとは限らない。
+
+### 乗法的な重みの約数和を、素数ごとの積へ
+
+重みが互いに素な二因子に分解できるなら、約数の素因数指数を一つずつ独立に足せる。トーシェントの乗法性は、互いに素な二つの法について、元の剰余と二つの剰余の組が中国剰余定理で一対一に対応することから分かる。両方の法と互いに素という条件も独立なので、個数も積になる。逆に、約数の桁数のように素因数をまたいで決まる重みには、この分解をそのまま使えない。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
+
+- 素数を法とするべき乗で、具体的な値ではなく全要素の周期分布だけを知りたいなら、原始根を仮定して指数の円周に移せないか考える。
+- 約数和が素因数ごとの重みの積なら、各指数の選び方を総当たりせず、局所和の積を組み立てる。
+
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 

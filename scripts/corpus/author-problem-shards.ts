@@ -152,6 +152,7 @@ try {
       const exercise = unit.exercises[0];
       const detail: ProblemAuthoringDetails = {
         additionalPrerequisiteUnitIds: unit.additionalPrerequisiteUnitIds,
+        summary: typeof unit.sections.summary === 'string' ? unit.sections.summary : undefined,
         reasoning: String(unit.sections.reasoning),
         time: (unit.sections.complexity as { time: string }).time,
         space: (unit.sections.complexity as { space: string }).space,

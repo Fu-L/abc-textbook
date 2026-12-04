@@ -3,7 +3,10 @@ import { load } from 'cheerio';
 import { describe, expect, it } from 'vitest';
 
 import { generateWritingExamples } from '../fixtures/authoring-skill/writing-examples/generate.js';
-import { readProblemAuthoringDocument } from '../../src/lib/authoring/problem-authoring-document.js';
+import {
+  readProblemAuthoringDocument,
+  renderProblemAuthoringDocument,
+} from '../../src/lib/authoring/problem-authoring-document.js';
 import { renderPublicDocument } from '../../src/lib/catalog/render-public-document.js';
 import { splitProblemContext } from '../../src/components/problem-reading.js';
 import {
@@ -89,9 +92,25 @@ describe('standalone full writing and legacy abbreviated compatibility', () => {
       if (!preparation.templatePath) throw new Error('Missing template');
       const template = await readFile(preparation.templatePath, 'utf8');
       const headings = (text: string) => [...text.matchAll(/^## (.+)$/gmu)].map((m) => m[1]);
-      expect(headings(document).filter((h) => h !== '学習の位置' && h !== '出典')).toEqual(
-        headings(template),
-      );
+      const readingHeadings = (text: string) =>
+        headings(text).filter((h) => h !== '学習の位置' && h !== '出典');
+      if (unit.kind === 'full') {
+        const newUnit = structuredClone(unit);
+        newUnit.sections.summary = '三つの配列から一要素ずつ選び、得点の上位を求める。';
+        const current = renderProblemAuthoringDocument(newUnit, '新規の解説', {
+          home: '分類',
+          prerequisites: [],
+          outcomes: ['学習成果'],
+          sources: ['出典'],
+        });
+        expect(readingHeadings(current)).toEqual(headings(template));
+        expect(readProblemAuthoringDocument(current).unit).toEqual(newUnit);
+        expect(readingHeadings(current)).not.toContain('正当性');
+        expect(readingHeadings(current)).not.toContain('計算量と制約');
+      } else {
+        // Historical fixtures remain readable; they are not samples for new writing.
+        expect(readingHeadings(document)).toEqual(['差分', '実装上の注意']);
+      }
       expect(readProblemAuthoringDocument(document).unit).toEqual(unit);
       expect(document).not.toContain('<!--');
       expect(document).not.toContain('undefined');
