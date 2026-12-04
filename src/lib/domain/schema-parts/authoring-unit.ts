@@ -116,6 +116,7 @@ export const ExplanationTextSchema = text.superRefine((value, context) => {
 });
 
 const FullExplanationSectionsSchema = strictObject({
+  summary: ExplanationTextSchema.optional(),
   reasoning: ExplanationTextSchema,
   technique: ExplanationTextSchema,
   problemSpecificElements: ExplanationTextSchema,

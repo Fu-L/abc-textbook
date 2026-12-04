@@ -1,7 +1,9 @@
 ---
 title: "ABC213-H — Stroll"
 draft: true
-authoringUnit: {"problemId":"abc213-h","docPath":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-polynomial-convolution","unit-recursive-divide-and-conquer"],"excludedTopics":["Relaxed・online convolutionの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-relaxed-convolution","tag-recursive-divide-and-conquer"],"sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":2,"claims":[{"key":"correctness","text":"道路長が正なので左時刻区間を先に確定できる。任意の遷移u→tにはu<tを分離する最小の分割節点が一つあり、その節点の畳み込みで寄与が一度加わる。従って葉では全ての過去からの寄与が揃い、初期値d[1,0]=1から時間順に正しい値が確定する。","sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
+readingFormat: cp-explanation-v1
+headingAliases: {"考察":"解法の考察","正当性":"解法の考察","問題固有の要素":"解法の考察","計算量と制約":"解法の考察","時間":"解法の考察","空間":"解法の考察","制約との対応":"解法の考察","実装上の注意":"c23-実装例","典型の発動条件":"復習ポイント","復習の核":"復習ポイント"}
+authoringUnit: {"problemId":"abc213-h","docPath":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"baselineId":"prereq-abc-advanced-v1","baselineVersion":"1.0.0","additionalPrerequisiteUnitIds":["unit-polynomial-convolution","unit-recursive-divide-and-conquer"],"excludedTopics":["Relaxed・online convolutionの発動条件・不変量を使わず、実装部品だけを偶然共有する解法。"],"tagIds":["tag-relaxed-convolution","tag-recursive-divide-and-conquer"],"sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"skill":{"name":"abc-explanation-author","version":"1.1.1","digest":"6bd0cedbc6c90633f956c417ce3444db244ddea7555e936896075a507a3349fa"},"revision":4,"claims":[{"key":"correctness","text":"長さ 0 の唯一の散歩を初期値とする。正の長さの散歩は最後の道を外すことで短い散歩と最後の道に一意に分かれ、遷移式はそれを過不足なく数える。遷移の長さを $$s<t$$ とすると、区間の分割で初めて $$s$$ が左、$$t$$ が右に入る箇所でちょうど一度その寄与が加算される。同じ直接計算区間に入った場合も、その区間の昇順処理で一度だけ加算される。各加算で使う出発値にはより短い散歩からの寄与がすでに入り、後から長い側からの寄与が入ることはない。よって終点の値が正しい。","sourceRevisionIds":["source-abc213-editorial-2396-e053a5ddeaefef50ed297507ded11318df1661b6a53445324bb2fecb67ec32f5","source-abc213-h-problem-67e04f8bc5b8dac499f12a37a5e320099eff645eaa33ba256db445080344aac9"],"authorId":"person-codex","verificationStatus":"verified"}],"examples":[{"key":"cpp23-reference","learningOutcomeIds":["outcome-compute-online-relaxed-convolution"],"kind":"executable","language":"cpp","omissions":[],"environment":"GNU g++ 14.2, C++23, AtCoder Library (864245a)","input":"3 2 2\n1 2\n1 0\n1 3\n2 0","procedure":["コードブロックを main.cpp に保存し、g++ -std=c++23 -O2 -I/path/to/ac-library main.cpp でコンパイルする。","公式入力例 1 を実行して公式出力例 1 と比較する。"],"executionTarget":"src/content/docs/problems/mathematics/outcome-compute-online-relaxed-convolution/outcome-compute-online-relaxed-convolution-shard-001/abc213-h.md","expectedResult":"5","verificationStatus":"passed","learningUnitIds":[]}],"exercises":[],"kind":"full","primaryProblemId":null,"differenceSummary":null}
 ---
 
 ## 学習の位置
@@ -15,79 +17,160 @@ authoringUnit: {"problemId":"abc213-h","docPath":"src/content/docs/problems/math
 - [NTT・FFTで畳み込みと相互相関を求める](src/content/docs/learn/combinatorics-algebra/polynomial-convolution.md) — 係数積和を多項式積へ写し、NTT・FFTで畳み込みや反転した列との相互相関を高速に求める。
 - [再帰分割・分割統治](src/content/docs/learn/modeling/recursive-divide-and-conquer.md) — pivot・bit・時刻区間・積木で部分問題へ再帰分割し、部分結果を重複なく合成する。その発動条件と正当化原理を比較可能な独立教材として学ぶ。
 
-## 考察
+## 問題の要約
 
-時刻 t に街 s へ着く散歩コース数を d[s,t] とすると、道路 i を最後に渡る遷移は、出発側の時系列と長さ別通行方法数 p_i の畳み込みになる。
+<!-- explanation:summary -->
 
-道路の長さは正なので、時刻 t の値は t より前の時刻だけに依存し、時間軸上には循環しない依存関係がある。
+各地点対について、長さごとに双方向の道路が何本あるかが与えられる。地点 1 から出発し、合計距離ちょうど $$T$$ で地点 1 に戻る散歩を数える。通った道の順序も、同じ長さのどの道を選んだかも区別する。距離は全て正で、地点・地点対はそれぞれ最大 10、$$T\le4\times10^4$$。 答えは $$998244353$$ で割った余り。
 
-棄却する候補: 各時刻と道路について、利用可能な全ての道路長を走査して以前の DP 値を加える。
+<!-- /explanation:summary -->
 
-時刻の組を二重に扱う畳み込みが道路ごとに発生し、T の二乗規模の計算になる。
+## 解法の考察
 
-採用する候補: 時間区間を分割統治し、左半分で確定した DP 列と各道路の p_i を高速畳み込みして右半分へ寄与させる。
+<!-- explanation:reasoning -->
 
-未来の値を使わない依存順を守りながら、同じ区間間の畳み込みを NTT でまとめて計算できる。
+同じ道路の組では、散歩の長さの差だけで増える経路数が決まる。これは畳み込みの形だ。ただし DP の列全体はまだ分からない。そこで、**値が確定した区間から、その右隣への遷移だけ**をまとめて計算する。
 
-普通の一括畳み込みでは d 自身が未確定なので計算できないが、分割統治なら左区間の確定値だけを右区間へ送れる。
+### 最後に通った道を切り離す
 
-無向道路では一つの p_i が両方向の遷移に使われるため、左区間の各端点の系列から反対側へ対称に寄与を加える。
+$$D_v(t)$$ を、地点 1 から長さ $$t$$ で地点 $$v$$ に着く散歩の本数とする。初期値は $$D_1(0)=1$$、他の長さ 0 の値は 0。地点 $$u,v$$ を結ぶ長さ $$d$$ の道の本数を $$p_{uv}(d)$$ とすると、長さ $$s<t$$ の散歩を地点 $$u$$ で終えた状態から、地点 $$v$$ の長さ $$t$$ の状態へ $$D_u(s)p_{uv}(t-s)$$ を足せる。道の長さが正なので、長さの昇順に値が確定する。答えは $$D_1(T)$$。
 
-時間 DAG 上の自己参照型畳み込み DP を CDQ 型の分割統治で因果順に確定し、各区間間の道路遷移を NTT による多項式積として高速化する。
+一つの道路の組だけに注目すれば、行き先側への寄与は「確定した DP の列」と「距離ごとの道の本数」の畳み込みだ。ただし単純に DP 全体を一度畳み込もうとすると、入力の DP 自身にまだその結果が必要になる。
 
-初期値は d[1,0]=1、他は0。p_e[0]=0 と置けば、道路 e=(u,v) による遷移は d[v,t]+=Σ_{s<t}d[u,s]p_e[t−s] と逆方向の同じ式である。
+### 左半分が解けたところで、右半分へ送る
 
-時刻区間 [l,r) を m で割り、solve(l,m) の後に道路ごとに z=convolution(d[u,l:m],p_e[0:r−l]) を作る。右半分 m≤t<r へ d[v,t]+=z[t−l]、端点を交換した積も同様に加えてから solve(m,r) を呼ぶ。長さ1は既に届いた寄与を確定する葉。T+1 以上の最小2冪まで0でpaddingしてよく、答えは d[1,T]。
+時間軸の区間 $$[l,r)$$ を中央の $$m$$ で分ける。
 
-出発時刻 s と到着時刻 t が左右に初めて分かれる分割だけでこの道路の寄与を送るので、漏れも重複もない。正の所要時間により同じ葉の循環依存もない。
+1. 先に $$[l,m)$$ 内の遷移を処理し、左半分の値を確定する。
+2. 各道路の組について、左半分を出発する遷移を畳み込み、右半分 $$[m,r)$$ に着く分だけ足す。
+3. すでに左側からの寄与を受け取った右半分を解く。
 
-## 典型の発動条件
+例えば区間 $$[0,4)$$ の途中で $$D_u(0)=1,\ D_u(1)=2$$ が確定し、ある辺の長さ 1・2・3 の道路数が $$3,5,7$$ だとする。このとき右半分への追加は、長さ 2 には $$1\cdot5+2\cdot3=11$$、長さ 3 には $$1\cdot7+2\cdot5=17$$。左半分内の長さ 1 への遷移はすでに処理したので、同じ畳み込みに出てきても取り込まない。
 
-### オンライン畳み込みの分割統治
+一般の区間では出発長さ $$s$$ を $$s-l$$ にずらす。道の長さの添字はずらさない。畳み込みの係数 $$t-l$$ が、到着長さ $$t$$ への寄与だ。左右を分けられないほど短くなったら、長さを昇順に進めて直接掛け足す。
 
-発動条件: 時系列 DP の現在値が過去列との畳み込みで定まり、全入力列を一度に確定できないとき。
+<!-- /explanation:reasoning -->
 
-左時間区間を先に解き、その確定値から右時間区間への畳み込み寄与を加えてから右を再帰的に解く。
+<!-- explanation:problemSpecificElements -->
 
-### NTT による多項式積
+道の本数は「最後にどの道を選んだか」の選択肢の数なので、到達経路の本数に掛ける。同じ地点対は双方向だが、出発地点の DP 列は異なる。したがって同じ道路数の列を使って、両方向の寄与を別々に計算する。
 
-発動条件: 法が変換に適し、長い係数列どうしの畳み込みを多数まとめて計算するとき。
+<!-- /explanation:problemSpecificElements -->
 
-街ごとの DP 係数列と道路の長さ別係数列の区間積を求め、対応する到着時刻へ加算する。
+<!-- explanation:correctness -->
 
-## 問題固有の要素
+長さ 0 の唯一の散歩を初期値とする。正の長さの散歩は最後の道を外すことで短い散歩と最後の道に一意に分かれ、遷移式はそれを過不足なく数える。遷移の長さを $$s<t$$ とすると、区間の分割で初めて $$s$$ が左、$$t$$ が右に入る箇所でちょうど一度その寄与が加算される。同じ直接計算区間に入った場合も、その区間の昇順処理で一度だけ加算される。各加算で使う出発値にはより短い散歩からの寄与がすでに入り、後から長い側からの寄与が入ることはない。よって終点の値が正しい。
 
-正の道路長が時間方向の厳密な前進を保証するため、左区間から右区間への寄与だけを送る分割統治が成立する。
+<!-- /explanation:correctness -->
 
-別の問題へ持ち帰る視点: 再帰的な畳み込み式では、添字が必ず増える因果性を見つけると、確定済み区間から未確定区間へのオフライン更新に分解できる。
+<!-- explanation:time -->
 
-## 正当性
+幅 $$L$$ の区間では、各道路の組につき $$O(L\log L)$$。同じ深さの区間幅の合計は高々 $$T+1$$ なので、全体は $$O((M+N)(T+1)+M(T+1)\log^2(T+1))$$。
 
-道路長が正なので左時刻区間を先に確定できる。任意の遷移u→tにはu<tを分離する最小の分割節点が一つあり、その節点の畳み込みで寄与が一度加わる。従って葉では全ての過去からの寄与が揃い、初期値d[1,0]=1から時間順に正しい値が確定する。
+<!-- /explanation:time -->
 
-## 実装上の注意
+<!-- explanation:space -->
 
-- 基底 d[1,0] を一度だけ設定し、各分割区間で既に加算済みの寄与を再度送って二重計上しない不変条件を保つ。
-- 畳み込み結果の添字を道路長との和へ正しく対応させ、右区間の範囲外や T を超える係数を切り捨てる。
+道路数と DP に $$O((M+N)(T+1))$$。一時的な畳み込み配列は一方向ずつ解放して再帰するのでこの範囲に収まる。
 
-## 復習の核
+<!-- /explanation:space -->
 
-- 遷移が「過去時刻×長さ別係数」の和なら、まず畳み込み式を書き、未知列を含むため一括変換できない点まで確認する。
-- 分割統治の正当性は、再帰へ入る時点でどの時刻からの寄与が既に反映済みかを区間ごとに説明して確認する。
+<!-- explanation:constraintConsistency -->
 
-## 計算量と制約
+地点および道路の組はそれぞれ最大 10、距離は $$T\le 4\times10^4$$。距離の全ペアを列挙する $$O(MT^2)$$ ではなく、距離軸を準線形の畳み込みで処理する。
 
-### 時間
+<!-- /explanation:constraintConsistency -->
 
-O(MT log²T+NT)。
+## C++23 実装例
 
-### 空間
+<!-- explanation:implementationNotes -->
 
-O((N+M)T)。
+AtCoder Library の `convolution` と `modint998244353` を使う。道の列の添字 0 は 0 のままにして、長さ 0 の遷移を作らない。配列に長さ T を含めるため、最初の区間は [0,T+1)。
 
-### 制約との対応
+```cpp
+#include <bits/stdc++.h>
+#include <atcoder/convolution>
+#include <atcoder/modint>
+using namespace std;
+using mint = atcoder::modint998244353;
 
-公式制約の確認範囲: Time limit: 5 sec; Memory limit: 1024 MiB; Constraints: 2 \leq N \leq 10; 1 \leq M \leq \min \left(10, \frac{N(N-1)}{2} \right); 1 \leq T \leq 4 \times 10^4; 1 \leq a_i \lt b_i \leq N; (a_i, b_i) \neq (a_j, b_j) if i \neq j.; 0 \leq p_{i,j} \lt 998244353
+struct Edge {
+    int u, v;
+    vector<mint> p;
+};
+
+void send(const vector<mint>& from, vector<mint>& to,
+          const vector<mint>& kernel, int l, int mid, int r) {
+    vector<mint> a(from.begin() + l, from.begin() + mid);
+    auto c = atcoder::convolution(std::move(a), kernel);
+    for (int t = mid; t < r; ++t) to[t] += c[t-l];
+}
+
+void solve(int l, int r, const vector<Edge>& edges, vector<vector<mint>>& dp) {
+    if (r - l <= 32) {
+        for (int s = l; s < r; ++s) {
+            for (const auto& [u, v, p] : edges) {
+                for (int t = s + 1; t < r; ++t) {
+                    dp[u][t] += dp[v][s] * p[t-s];
+                    dp[v][t] += dp[u][s] * p[t-s];
+                }
+            }
+        }
+        return;
+    }
+    int mid = (l + r) / 2;
+    solve(l, mid, edges, dp);
+    for (const auto& [u, v, p] : edges) {
+        vector<mint> kernel(p.begin(), p.begin() + (r-l));
+        send(dp[u], dp[v], kernel, l, mid, r);
+        send(dp[v], dp[u], kernel, l, mid, r);
+    }
+    solve(mid, r, edges, dp);
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, m, t;
+    cin >> n >> m >> t;
+    vector<Edge> edges(m);
+    for (auto& [u, v, p] : edges) {
+        cin >> u >> v;
+        --u; --v;
+        p.resize(t + 1);
+        for (int d = 1, x; d <= t; ++d) {
+            cin >> x;
+            p[d] = x;
+        }
+    }
+    vector dp(n, vector<mint>(t + 1));
+    dp[0][0] = 1;
+    solve(0, t + 1, edges, dp);
+    cout << dp[0][t].val() << '\n';
+}
+```
+
+<!-- /explanation:implementationNotes -->
+
+## 復習ポイント
+
+<!-- explanation:technique -->
+
+### 畳み込みの入力がまだ分からないときは、確定済みの区間を使う
+
+遷移の重みが添字の差だけで決まるなら、まとめて計算する形は畳み込みになる。普通の畳み込みは両方の列がそろっている前提だが、DP で片方が答え自身なら、出発側がすでに確定した区間まで絞る必要がある。分割統治では各遷移を「始点と終点が初めて左右に分かれる区間」に割り当てれば、左を先に確定させながら各遷移を一度ずつ処理できる。
+
+### 畳み込みの不要な係数を DP に戻さない
+
+切り出しで添字をずらした場合、係数の意味もずれる。処理したい到着位置だけを明示してから、使う係数の範囲を求める。小区間での直接計算も同じ出発・到着の割当てで行えば、FFT 系の定数倍を避けつつ重複は増えない。
+
+<!-- /explanation:technique -->
+
+<!-- explanation:reviewAdvice -->
+
+漸化式に「過去の値 × 添字差だけで決まる係数」が現れたら、畳み込みを候補にする。DP が畳み込み自身に依存するときは、どのペアをいつ一度だけ足すかと、出発値がその時点で確定しているかをセットで確認する。
+
+<!-- /explanation:reviewAdvice -->
 
 ## 出典
 

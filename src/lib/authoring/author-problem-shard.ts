@@ -107,6 +107,7 @@ export const authorProblemInShard = (
     primaryProblemId: null,
     differenceSummary: null,
     sections: {
+      ...(details.summary === undefined ? {} : { summary: details.summary }),
       reasoning: details.reasoning,
       technique,
       problemSpecificElements: specific,

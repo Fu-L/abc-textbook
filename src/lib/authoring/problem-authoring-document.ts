@@ -8,6 +8,7 @@ import {
 
 export const ProblemAuthoringDetailsSchema = z
   .object({
+    summary: ExplanationTextSchema.optional(),
     time: ExplanationTextSchema,
     space: ExplanationTextSchema,
     correctness: ExplanationTextSchema,
@@ -98,6 +99,58 @@ const protectMathematicalLinks = (text: string): string =>
     (_match, math: string | undefined, bracket: string | undefined) =>
       math ?? `\\${bracket ?? ''}(`,
   );
+// Keep validation fields in one copy as prose. Comment boundaries let the reader-facing
+// headings follow the writing skill rather than mirroring the validation schema.
+const SKILL_READING_FORMAT = 'cp-explanation-v1';
+const skillSections = [
+  'summary',
+  'reasoning',
+  'problemSpecificElements',
+  'correctness',
+  'time',
+  'space',
+  'constraintConsistency',
+  'implementationNotes',
+  'technique',
+  'reviewAdvice',
+] as const;
+const blockStart = (key: (typeof skillSections)[number]) => `<!-- explanation:${key} -->\n\n`;
+const blockEnd = (key: (typeof skillSections)[number]) => `\n\n<!-- /explanation:${key} -->`;
+const proseBlock = (key: (typeof skillSections)[number], value: unknown) =>
+  `${blockStart(key)}${String(value)}${blockEnd(key)}`;
+
+const renderSkillReading = (sections: ProblemAuthoringUnit['sections']) => {
+  const complexity = sections.complexity as { time: string; space: string };
+  return [
+    '## 問題の要約',
+    proseBlock('summary', sections.summary),
+    '## 解法の考察',
+    proseBlock('reasoning', sections.reasoning),
+    proseBlock('problemSpecificElements', sections.problemSpecificElements),
+    proseBlock('correctness', sections.correctness),
+    proseBlock('time', complexity.time),
+    proseBlock('space', complexity.space),
+    proseBlock('constraintConsistency', sections.constraintConsistency),
+    '## C++23 実装例',
+    proseBlock('implementationNotes', sections.implementationNotes),
+    '## 復習ポイント',
+    proseBlock('technique', sections.technique),
+    proseBlock('reviewAdvice', sections.reviewAdvice),
+  ].join('\n\n');
+};
+const skillHeadingAliases = {
+  考察: '解法の考察',
+  正当性: '解法の考察',
+  問題固有の要素: '解法の考察',
+  計算量と制約: '解法の考察',
+  時間: '解法の考察',
+  空間: '解法の考察',
+  制約との対応: '解法の考察',
+  実装上の注意: 'c23-実装例',
+  典型の発動条件: '復習ポイント',
+  復習の核: '復習ポイント',
+};
+
 export const renderProblemAuthoringDocument = (
   value: ProblemAuthoringUnit,
   title: string,
@@ -110,6 +163,7 @@ export const renderProblemAuthoringDocument = (
 ): string => {
   const unit = ProblemAuthoringUnitSchema.parse(value);
   const { sections, ...metadata } = unit;
+  const useSkillReading = unit.kind === 'full' && typeof sections.summary === 'string';
   const paragraphs = Object.entries(sectionTitles(unit.kind))
     .map(([key, heading]) => `## ${heading}\n\n${String(sections[key])}`)
     .join('\n\n');
@@ -127,9 +181,14 @@ export const renderProblemAuthoringDocument = (
       : '';
   const body =
     `## 学習の位置\n\n${links.home}\n\n${list(links.outcomes)}\n\n${prerequisites}${excludedTopics}` +
-    `${paragraphs}\n\n${complexityText}` +
+    (useSkillReading
+      ? `${renderSkillReading(sections)}\n\n`
+      : `${paragraphs}\n\n${complexityText}`) +
     `## 出典\n\n${list(links.sources)}\n`;
-  return `---\ntitle: ${JSON.stringify(title)}\ndraft: true\nauthoringUnit: ${JSON.stringify(metadata)}\n---\n\n${protectMathematicalLinks(body)}`;
+  const reading = useSkillReading
+    ? `readingFormat: ${SKILL_READING_FORMAT}\nheadingAliases: ${JSON.stringify(skillHeadingAliases)}\n`
+    : '';
+  return `---\ntitle: ${JSON.stringify(title)}\ndraft: true\n${reading}authoringUnit: ${JSON.stringify(metadata)}\n---\n\n${protectMathematicalLinks(body)}`;
 };
 const between = (body: string, start: string, end: string): string => {
   const offset = body.indexOf(start);
@@ -153,6 +212,29 @@ export const readProblemAuthoringDocument = (
   const sections: Record<string, unknown> = {};
   const kind = (frontmatter.authoringUnit as Record<string, unknown>).kind;
   const full = kind === 'full';
+  if (frontmatter.readingFormat !== undefined) {
+    if (!full || frontmatter.readingFormat !== SKILL_READING_FORMAT)
+      throw new Error('AUTHORING_SECTION_UNKNOWN_READING_FORMAT');
+    for (const key of skillSections) {
+      const start = blockStart(key);
+      const end = blockEnd(key);
+      if (
+        content.indexOf(start) !== content.lastIndexOf(start) ||
+        content.indexOf(end) !== content.lastIndexOf(end)
+      )
+        throw new Error(`AUTHORING_SECTION_DUPLICATE:${key}`);
+      sections[key] = between(content, start, end);
+    }
+    const { time, space, ...prose } = sections;
+    return {
+      unit: ProblemAuthoringUnitSchema.parse({
+        ...frontmatter.authoringUnit,
+        sections: { ...prose, complexity: { time, space } },
+      }),
+      body: content,
+      title: frontmatter.title,
+    };
+  }
   const headings = Object.entries(sectionTitles(kind));
   for (const [i, [key, title]] of headings.entries())
     sections[key] = between(
